@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>idea go</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{--bg:#f5f7fb;--card:#fff;--line:#e4e8f2;--tx:#0d1530;--mu:#5d6786;--p:#2450ff;--p2:#00b8a9;--ink:#0a1030;--sh:0 1px 2px #0d153008,0 12px 32px -12px #0d153024}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.8;overflow-x:hidden}
+.wrap{width:min(1080px,90%);margin:auto}
+svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.ib{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.25rem;background:linear-gradient(135deg,#2450ff14,#00b8a924);color:var(--p);margin-bottom:10px}
+nav{position:sticky;top:0;z-index:9;background:#0a1030f2;backdrop-filter:blur(12px)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:11px 0;gap:14px;overflow-x:auto}
+nav a{color:#c3caea;text-decoration:none;font-weight:600;white-space:nowrap;font-size:.9rem}
+.logo{display:flex;align-items:center;gap:8px;direction:ltr;font-weight:900;font-size:1.3rem;color:#fff;white-space:nowrap}
+.logo span.mk{display:grid!important;padding:0;margin:0;max-width:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--p),var(--p2))}
+.grad{background:linear-gradient(90deg,#6f8cff,#2fe0cc);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{background:radial-gradient(circle at 85% 0,#2450ff66,transparent 50%),radial-gradient(circle at 0 100%,#00b8a94d,transparent 45%),var(--ink);color:#fff;padding:56px 0 80px;position:relative;overflow:hidden;border-radius:0 0 36px 36px}
+header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(#000,transparent);animation:grid 8s linear infinite}
+@keyframes grid{to{background-position:44px 44px}}
+.hero{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #ffffff2e;background:#ffffff0f;border-radius:50px;padding:3px 14px;font-size:.85rem}
+h1{font-size:clamp(2.1rem,7vw,3.6rem);font-weight:900;line-height:1.35;margin:16px 0 10px}
+header p{color:#b9c1e6;max-width:480px;margin-bottom:24px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;color:var(--tx);border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;background:linear-gradient(120deg,var(--p),#1b8fe0 60%,var(--p2));color:#fff;font-weight:800;padding:13px 26px;border-radius:14px;text-decoration:none;box-shadow:0 14px 28px -12px #2450ffaa}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.ghost{background:#ffffff12;border:1px solid #ffffff30;box-shadow:none}
+button:disabled{opacity:.5}
+.stage{height:300px;perspective:900px;position:relative;direction:ltr}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;animation:sway 9s ease-in-out infinite alternate}
+.p3{position:absolute;border-radius:18px;background:#ffffff14;border:1px solid #ffffff30;backdrop-filter:blur(8px);padding:16px;box-shadow:0 30px 60px -20px #000a;font-weight:700;font-size:.85rem}
+.p-main{width:240px;height:190px;left:calc(50% - 120px);top:50px}
+.p-a{width:150px;left:calc(50% - 165px);top:8px;transform:translateZ(80px);animation:bob 4s ease-in-out infinite}
+.p-b{width:150px;left:calc(50% + 15px);top:205px;transform:translateZ(110px);animation:bob 4s -2s ease-in-out infinite}
+.bars{display:flex;align-items:flex-end;gap:12px;height:110px;margin-top:14px}
+.bars i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(#2fe0cc,#2450ff);transform-origin:bottom;animation:grow 2.4s ease-in-out infinite alternate}
+.line{height:7px;border-radius:9px;background:#ffffff26;margin-top:8px}
+@keyframes grow{from{transform:scaleY(.45)}}
+@keyframes sway{from{transform:rotateY(-18deg) rotateX(8deg)}to{transform:rotateY(18deg) rotateX(-4deg)}}
+@keyframes bob{50%{translate:0 -12px}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-42px;position:relative}
+.steps div{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px 8px;text-align:center;font-weight:800;font-size:.85rem;display:flex;flex-direction:column;align-items:center}
+.steps .ib{margin-bottom:6px}
+section{padding:44px 0}
+h2{font-weight:900;font-size:1.65rem;margin-bottom:18px;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:var(--sh);min-width:0;overflow-wrap:anywhere}
+label{display:block;font-weight:700;margin:12px 0 5px;font-size:.93rem}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:#f8f9fd;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}
+textarea:focus,input:focus,select:focus{border-color:var(--p);box-shadow:0 0 0 4px #2450ff1c;background:#fff}
+#go{width:100%;margin-top:18px;font-size:1.05rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px}
+.tabs button{white-space:nowrap;font-weight:700;font-size:.9rem}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.grid .card{margin:0;animation:up .5s both}
+.grid h3{color:var(--p);font-size:1.03rem}
+ul,ol{padding-inline-start:20px}
+li::marker{color:var(--p2)}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+.loader{width:46px;height:46px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--p);margin:24px auto 6px;animation:turn .8s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.err{color:#d12c4a;text-align:center;font-weight:600}
+.note{color:var(--mu);font-size:.83rem;text-align:center;margin-top:8px}
+.sw{display:inline-block;width:64px;height:64px;border-radius:14px;margin:4px;border:1px solid var(--line)}
+.logoimg{width:180px;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px;display:block;margin:10px auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--sh)}
+summary{cursor:pointer;font-weight:800;display:flex;align-items:center;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .ib{margin:0;width:40px;height:40px;font-size:1.05rem}
+summary::after{content:"+";margin-inline-start:auto;color:var(--p);font-size:1.4rem}
+details[open] summary::after{content:"−"}
+details[open] summary{margin-bottom:10px}
+a{color:var(--p)}
+.reveal{opacity:0;translate:0 30px;transition:.7s}
+.reveal.in{opacity:1;translate:0 0}
+#fab{position:fixed;left:18px;bottom:18px;width:60px;height:60px;font-size:1.5rem;border:0;border-radius:20px;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;z-index:20;padding:0;box-shadow:0 14px 30px -8px #2450ffaa}
+#fab::before{content:"";position:absolute;inset:0;border-radius:20px;border:2px solid var(--p2);animation:ping 2s infinite}
+@keyframes ping{to{transform:scale(1.5);opacity:0}}
+#chat{position:fixed;left:3%;bottom:90px;width:min(370px,94%);height:min(480px,65vh);background:#fff;border:1px solid var(--line);border-radius:22px;display:none;flex-direction:column;z-index:20;overflow:hidden;box-shadow:0 30px 70px -20px #0d153066}
+#chat.open{display:flex;animation:up .3s}
+.ch{background:var(--ink);color:#fff;padding:12px 16px;display:flex;gap:10px;align-items:center;font-weight:800}
+#msgs{flex:1;overflow-y:auto;padding:12px}
+.m{padding:8px 13px;border-radius:14px;margin-bottom:8px;white-space:pre-wrap;background:#eef1f8;width:fit-content;max-width:88%}
+.me{background:var(--p);color:#fff;margin-inline-start:auto}
+#cf{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
+#cf button{background:var(--p);color:#fff;border:0}
+footer{background:var(--ink);color:#b9c1e6;text-align:center;padding:34px 10px 100px;border-radius:36px 36px 0 0}
+footer a{color:#2fe0cc}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}.reveal{opacity:1;translate:0 0}}
+
+.burger{background:#ffffff14;border:0;color:#fff;padding:9px}
+nav .wrap{overflow:visible}
+.langs{display:flex;gap:4px;direction:ltr}.langs button{background:transparent;color:#c3caea;border:1px solid #ffffff30;padding:2px 9px;font-size:.78rem;font-weight:800}.langs button.on{background:#fff;color:var(--ink)}
+#shade{position:fixed;inset:0;background:#0a103088;z-index:29;opacity:0;pointer-events:none;transition:.3s}
+#side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(290px,84%);background:var(--ink);color:#fff;z-index:30;padding:18px;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:.35s}
+html[dir=ltr] #side{transform:translateX(-105%)}
+html body.open #side{transform:none;visibility:visible}body.open #shade{opacity:1;pointer-events:auto}
+#side a{display:flex;gap:12px;align-items:center;color:#dbe0fa;text-decoration:none;padding:11px 12px;border-radius:12px;font-weight:700}
+#side a:active,#side a:hover{background:#ffffff14}
+.dd{position:relative}
+.dd>button{width:100%;justify-content:space-between;background:#f8f9fd;border:1.5px solid var(--line);padding:12px 14px;font-weight:700}
+.dd ul{position:absolute;z-index:8;inset-inline:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 50px -18px #0d153055;list-style:none;padding:6px;max-height:260px;overflow-y:auto;animation:up .2s}
+.dd li button{width:100%;justify-content:flex-start;border:0;font-weight:600}
+.dd li button[aria-selected=true]{background:linear-gradient(120deg,#2450ff18,#00b8a928);color:var(--p)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px dashed #2450ff55;border-radius:18px;padding:22px 12px;background:linear-gradient(135deg,#2450ff08,#00b8a912);cursor:pointer;text-align:center}
+.drop.over{border-color:var(--p2);transform:scale(1.02)}.drop .ib{margin:0 0 6px}.drop small{color:var(--mu)}
+.vid{aspect-ratio:16/9;width:100%;border:0;border-radius:14px;background:#000;margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.links a,.links button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:12px;padding:7px 13px;text-decoration:none;font-weight:700;font-size:.87rem;background:#f8f9fd;color:var(--p)}
+details h4{margin:12px 0 2px;color:var(--ink)}
+.page p,.page li{color:var(--mu)}
+#contact input,#contact textarea{margin-bottom:8px}
+#printArea{display:none}
+@media print{body>*{display:none!important}body>#printArea{display:block!important;color:#000;background:#fff}#printArea .card{box-shadow:none;break-inside:avoid;margin-bottom:10px}#printArea .grid{display:block}#printArea .card{animation:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.acct button{padding:4px 11px;font-size:.8rem;font-weight:800;background:linear-gradient(120deg,var(--p),var(--p2));color:#fff;border:0;white-space:nowrap}
+.logo{font-size:1.05rem}
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:#0a103066;backdrop-filter:blur(8px)}
+.glass{width:min(390px,100%);max-height:92vh;overflow:auto;position:relative;border-radius:26px;padding:24px;color:#fff;background:linear-gradient(145deg,#ffffff2b,#ffffff10);border:1px solid #ffffff55;backdrop-filter:blur(26px) saturate(170%);box-shadow:0 30px 80px -20px #000a,inset 0 1px #ffffff55;text-align:center;animation:up .35s}
+.glass .x{position:absolute;top:10px;inset-inline-end:10px;background:#ffffff1f;border:0;color:#fff;padding:7px}
+.glass input{margin-bottom:8px;background:#ffffffee;color:#0d1530}
+.glass p{color:#e3e7ff;font-size:.9rem;margin:6px 0 12px}
+.gbtn{width:100%;background:#fff;color:#1f1f1f;font-weight:800;padding:12px}
+.gbtn img{width:20px;height:20px}
+.pay{width:100%;justify-content:space-between;background:#ffffff14;border:1px solid #ffffff3d;color:#fff;margin-bottom:9px;padding:14px;font-weight:800}
+.pay[aria-pressed=true]{background:#ffffff33;border-color:#2fe0cc;box-shadow:0 0 0 3px #2fe0cc55}
+.link{background:none;border:0;color:#fff;text-decoration:underline;font-size:.85rem}
+.quota{text-align:center;font-weight:800;color:var(--p);margin-bottom:8px}
+.agree{display:flex;gap:8px;align-items:center;text-align:start;font-size:.85rem;margin:4px 0 8px}
+.glass .agree input{width:20px;height:20px;margin:0;flex:none}
+.pp{background:#ffffff14;border-color:#ffffff33;box-shadow:none;text-align:start;font-size:.8rem;padding:8px 12px}
+.pp summary{font-size:.85rem}.pp ul{max-height:130px;overflow:auto}
+#captcha{display:flex;justify-content:center;margin-bottom:8px}#captcha:empty{display:none}
+.glass p.tiny{font-size:.75rem}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 14.5a6 6 0 1 1 7 0c-.7.6-1 1.3-1 2.5h-5c0-1.2-.3-1.9-1-2.5z"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M9 15l-2-2c2-6 6-10 14-10 0 8-4 12-10 14zM9 13H4l3-4h4M11 15v5l4-3v-4"/><circle cx="15" cy="9" r="1.5"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12v3"/><path d="M17 13.5h.01"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2 6-6 2 2-6z"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V4h11v17M15 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></symbol><symbol id="i-stamp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a4 4 0 1 0 0 5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 17v4M17 19h4"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v1M15 13v1M2 13v2M22 13v2"/><circle cx="12" cy="3.5" r="1"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 11l7 3 3 7zM10 14l11-11"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 21h14"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol></svg>
+<nav><div class="wrap">
+  <button class="burger" id="menu" aria-label="menu"><svg class="i"><use href="#i-menu"/></svg></button>
+  <span class="logo"><span class="mk"><svg class="i"><use href="#i-bulb"/></svg></span>idea <span class="grad">go</span></span>
+  <span class="acct"><button id="acct" type="button"></button></span><span class="langs"><button data-l="ar">AR</button><button data-l="fr">FR</button><button data-l="en">EN</button></span>
+</div></nav>
+<div id="shade"></div>
+<aside id="side"><button class="burger" id="close" aria-label="close"><svg class="i"><use href="#i-x"/></svg></button><a href="#top"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span data-t="home"></span></a><a href="#start"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg><span data-t="idea_nav"></span></a><a href="#guides"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg><span data-t="guide"></span></a><a href="#tools"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span data-t="tools"></span></a><a href="#stories"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><span data-t="stories"></span></a><a href="#about"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span data-t="about"></span></a><a href="#privacy"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-t="privacy"></span></a><a href="#contact"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span data-t="contact"></span></a></aside>
+
+<header id="top"><div class="wrap hero">
+  <div>
+    <h1><span data-t="h1a"></span><br><span class="grad" data-t="h1b"></span></h1>
+    <p data-t="lead"></p>
+    <div class="cta"><a class="btn" href="#start"><svg class="i"><use href="#i-rocket"/></svg><span data-t="start"></span></a><a class="btn ghost" href="#guides"><svg class="i"><use href="#i-compass"/></svg><span data-t="guide"></span></a></div>
+  </div>
+  <div class="stage" aria-hidden="true"><div class="scene">
+    <div class="p3 p-main">Market Analysis<div class="bars"><i></i><i style="animation-delay:-.8s;height:75%"></i><i style="animation-delay:-1.6s"></i><i style="animation-delay:-.4s;height:60%"></i><i style="animation-delay:-1.2s"></i></div></div>
+    <div class="p3 p-a">SWOT<div class="line"></div><div class="line" style="width:65%"></div></div>
+    <div class="p3 p-b">Startup Label<div class="line"></div><div class="line" style="width:50%"></div></div>
+  </div></div>
+</div></header>
+<div class="wrap steps"><div><span class="ib"><svg class="i"><use href="#i-bulb"/></svg></span><span data-t="s1"></span></div><div><span class="ib"><svg class="i"><use href="#i-spark"/></svg></span><span data-t="s2"></span></div><div><span class="ib"><svg class="i"><use href="#i-rocket"/></svg></span><span data-t="s3"></span></div></div>
+
+<section id="start"><div class="wrap">
+  <h2 data-t="submit"></h2>
+  <div class="card">
+    <label for="name" data-t="pname"></label><input id="name" maxlength="60">
+    <label data-t="domain"></label>
+    <div class="dd"><button type="button" id="ddb" aria-haspopup="listbox" aria-expanded="false"><span id="ddv"></span><svg class="i"><use href="#i-chev"/></svg></button><ul id="ddl" role="listbox" hidden></ul></div>
+    <label for="idea" data-t="idea"></label><textarea id="idea" rows="5" maxlength="1500" data-p="ph"></textarea>
+    <label data-t="logo"></label>
+    <label class="drop" id="drop" for="file"><span class="ib"><svg class="i"><use href="#i-upload"/></svg></span><b data-t="up"></b><small data-t="up2"></small></label>
+    <input id="file" type="file" accept="image/*" hidden>
+    <img id="preview" class="logoimg" alt="logo" hidden>
+    <p style="text-align:center"><button type="button" id="rm" hidden><svg class="i"><use href="#i-x"/></svg><span data-t="remove"></span></button></p>
+    <button type="button" class="btn" id="go"><svg class="i"><use href="#i-rocket"/></svg><span data-t="go"></span></button>
+  </div>
+  <p class="note" data-t="more"></p>
+  <p class="quota" id="quota"></p><div class="tabs" id="tabs"></div>
+  <div id="out" aria-live="polite"></div>
+  <p style="text-align:center;margin-top:12px"><button type="button" class="btn" id="pdf" hidden><svg class="i"><use href="#i-down"/></svg><span data-t="pdf"></span></button></p>
+</div></section>
+
+<section id="guides"><div class="wrap"><h2 data-t="guide"></h2><div id="glist"></div><p class="note" data-t="gnote"></p></div></section>
+
+<section id="tools"><div class="wrap">
+  <h2 data-t="tools"></h2>
+  <div class="card">
+    <label for="q" data-t="kw"></label><input id="q">
+    <div class="tabs" style="margin-top:12px"><button data-tool="rivals"><svg class="i"><use href="#i-search"/></svg><span data-t="riv"></span></button><button data-tool="ideas"><svg class="i"><use href="#i-spark"/></svg><span data-t="ideas"></span></button></div>
+    <div id="tout" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="stories"><div class="wrap"><h2 data-t="stories"></h2><div class="grid" id="slist"></div></div></section>
+
+<section id="about" class="page"><div class="wrap"><h2 data-t="about"></h2><div class="card"><p id="aboutText"></p></div></div></section>
+<section id="privacy" class="page"><div class="wrap"><h2 data-t="privacy"></h2><div class="card"><ul id="privacyList"></ul></div></div></section>
+<section id="contact"><div class="wrap"><h2 data-t="contact"></h2><form class="card" id="cform">
+  <input id="cname" data-p="name" required><textarea id="cmsg" rows="4" data-p="msg" required></textarea>
+  <button class="btn" style="width:100%"><svg class="i"><use href="#i-mail"/></svg><span data-t="send"></span></button>
+  <p class="note" dir="ltr">krelouf@yahoo.com</p>
+</form></div></section>
+
+<footer><b class="grad">idea go</b><br>développeur : krelouf Aboubakr<br>email : <a href="mailto:krelouf@yahoo.com">krelouf@yahoo.com</a></footer>
+
+<button id="fab" aria-label="assistant"><svg class="i"><use href="#i-bot"/></svg></button>
+<div id="chat">
+  <div class="ch"><svg class="i"><use href="#i-bot"/></svg><span data-t="bot"></span></div>
+  <div id="msgs"><div class="m" data-t="hi"></div></div>
+  <form id="cf"><input id="ci" data-p="ask" autocomplete="off"><button aria-label="send"><svg class="i"><use href="#i-send"/></svg></button></form>
+</div>
+<div id="printArea"></div>
+<div class="ov" id="authOv" hidden><div class="glass" role="dialog" aria-modal="true">
+  <button class="x" data-close aria-label="close"><svg class="i"><use href="#i-x"/></svg></button>
+  <h3 data-t="signTitle"></h3><p data-t="signLead"></p>
+  <button type="button" class="gbtn" id="gbtn"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt=""><span data-t="google"></span></button>
+  <p class="tiny" data-t="gAgree"></p><p data-t="or"></p>
+  <form id="eform">
+    <input id="fn" class="su" maxlength="60" autocomplete="name" data-p="fullName">
+    <input id="em" type="email" required dir="ltr" autocomplete="email" data-p="email">
+    <input id="pw" type="password" required minlength="6" dir="ltr" data-p="pass">
+    <input id="pw2" class="su" type="password" minlength="6" dir="ltr" autocomplete="new-password" data-p="pass2">
+    <label class="agree su"><input type="checkbox" id="ok"><span data-t="agree"></span></label>
+    <details class="pp su"><summary data-t="privacy"></summary><ul id="pp2"></ul></details>
+    <div id="captcha" class="su"></div>
+    <button class="btn" style="width:100%" id="submitBtn"></button>
+    <button type="button" class="link" id="forgot" data-t="forgot"></button>
+    <button type="button" class="link" id="signup"></button></form>
+  <p id="aerr" role="alert"></p>
+</div></div>
+<div class="ov" id="payOv" hidden><div class="glass" role="dialog" aria-modal="true">
+  <button class="x" data-close aria-label="close"><svg class="i"><use href="#i-x"/></svg></button>
+  <span class="ib" style="margin:0 auto 8px;color:#fff"><svg class="i"><use href="#i-wallet"/></svg></span>
+  <h3 data-t="payTitle"></h3><p data-t="payLead"></p>
+  <button type="button" class="pay" data-pay="VISA">VISA <svg class="i"><use href="#i-wallet"/></svg></button>
+  <button type="button" class="pay" data-pay="CIB">CIB · SATIM <svg class="i"><use href="#i-building"/></svg></button>
+  <button type="button" class="pay" data-pay="Edahabia">الذهبية · Edahabia <svg class="i"><use href="#i-wallet"/></svg></button>
+  <button type="button" class="btn" id="payGo" style="width:100%" data-t="payGo" disabled></button>
+  <p id="payMsg" role="status"></p>
+</div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async></script>
+<script>
+"use strict";
+const WORKER_URL = "";
+const TURNSTILE_SITE_KEY = "";
+const firebaseConfig = {apiKey:"AIzaSyAEeQam06ADhrSLTelCDEkHt8ycs3IUsAk",authDomain:"ideago-c6d61.firebaseapp.com",projectId:"ideago-c6d61",storageBucket:"ideago-c6d61.firebasestorage.app",messagingSenderId:"95194288729",appId:"1:95194288729:web:d0c6c82fa38ba266add748",measurementId:"G-1GE05M3XDD"};
+const LIMIT = 5;
+const UI = {"ar": {"home": "الرئيسية", "idea_nav": "قدّم فكرتك", "guide": "الدليل الإداري", "tools": "الأدوات", "stories": "قصص النجاح", "about": "من نحن", "privacy": "سياسة الخصوصية", "contact": "اتصل بنا", "badge": "مرافقك بالذكاء الاصطناعي", "h1a": "حوّل فكرتك إلى", "h1b": "مؤسسة ناشئة", "lead": "تطوير الفكرة، دراسة SWOT و BMC، الهوية البصرية، والخطوات الإدارية في الجزائر، في منصة واحدة.", "start": "ابدأ الآن", "s1": "اكتب فكرتك", "s2": "طوّرها", "s3": "انطلق", "submit": "قدّم فكرتك", "pname": "اسم المشروع", "domain": "المجال", "idea": "فكرتك", "ph": "اشرح المشكلة والحل والزبون المستهدف...", "logo": "شعار المشروع (اختياري)", "up": "اضغط أو اسحب صورة هنا", "up2": "PNG أو JPG، وإلا صممته المنصة", "remove": "حذف الصورة", "go": "ابدأ الآن: طوّر فكرتي", "more": "ثم اختر بقية الدراسات:", "pdf": "تحميل النتائج PDF", "redo": "إعادة التوليد", "dl": "تحميل الشعار", "wait": "جارٍ التحليل... قد يستغرق دقيقة", "short": "اكتب فكرتك أولاً (جملة على الأقل)", "ainote": "محتوى مولّد بالذكاء الاصطناعي، راجعه قبل الاعتماد عليه.", "kw": "المجال أو الكلمة المفتاحية", "riv": "البحث عن منافسين", "ideas": "أفكار مشاريع", "need": "اكتب المجال أولاً", "check": "تحقق عبر البحث في Google", "bot": "المساعد الذكي", "hi": "مرحباً! اسألني عن مشروعك أو الإجراءات أو التمويل.", "ask": "اكتب سؤالك", "watch": "مشاهدة على YouTube", "play": "تشغيل الفيديو", "search": "البحث عن شروحات", "name": "اسمك", "msg": "رسالتك", "send": "إرسال بالبريد", "gnote": "معلومات توجيهية (ديسمبر 2026). الشروط والرسوم تتغير، فتأكد من المصدر الرسمي. الفيديوهات من ناشرين مستقلين.", "domains": ["التكنولوجيا والبرمجيات", "التجارة الإلكترونية", "الفلاحة", "الصحة", "التعليم", "السياحة", "البيئة والطاقة", "الصناعة", "النقل واللوجستيك", "المالية", "مجال آخر"], "tasks": ["تطوير الفكرة", "SWOT", "BMC", "الهوية والشعار", "المنافسون", "الإيجابيات والسلبيات", "التمويل", "التوجيهات"]}, "fr": {"home": "Accueil", "idea_nav": "Votre idée", "guide": "Guide administratif", "tools": "Outils", "stories": "Réussites", "about": "Qui sommes-nous", "privacy": "Confidentialité", "contact": "Contact", "badge": "Votre accompagnateur IA", "h1a": "Transformez votre idée en", "h1b": "startup", "lead": "Développement de l’idée, SWOT, BMC, identité visuelle et démarches en Algérie, sur une seule plateforme.", "start": "Commencer", "s1": "Décrivez", "s2": "Développez", "s3": "Lancez", "submit": "Présentez votre idée", "pname": "Nom du projet", "domain": "Domaine", "idea": "Votre idée", "ph": "Problème, solution et client cible...", "logo": "Logo du projet (facultatif)", "up": "Touchez ou glissez une image", "up2": "PNG ou JPG, sinon la plateforme le crée", "remove": "Retirer l’image", "go": "Commencer : développer mon idée", "more": "Puis choisissez les autres études :", "pdf": "Télécharger en PDF", "redo": "Régénérer", "dl": "Télécharger le logo", "wait": "Analyse en cours... environ une minute", "short": "Décrivez d’abord votre idée", "ainote": "Contenu généré par IA, à vérifier avant usage.", "kw": "Domaine ou mot-clé", "riv": "Chercher des concurrents", "ideas": "Idées de projets", "need": "Saisissez un domaine", "check": "Vérifier sur Google", "bot": "Assistant IA", "hi": "Bonjour ! Posez-moi vos questions sur le projet, les démarches ou le financement.", "ask": "Votre question", "watch": "Voir sur YouTube", "play": "Lire la vidéo", "search": "Chercher des tutoriels", "name": "Votre nom", "msg": "Votre message", "send": "Envoyer par e-mail", "gnote": "Informations indicatives (décembre 2026). Vérifiez auprès de la source officielle. Vidéos publiées par des tiers.", "domains": ["Tech et logiciels", "E-commerce", "Agriculture", "Santé", "Éducation", "Tourisme", "Environnement et énergie", "Industrie", "Transport et logistique", "Finance", "Autre"], "tasks": ["Développer l’idée", "SWOT", "BMC", "Identité et logo", "Concurrents", "Avantages et limites", "Financement", "Orientations"]}, "en": {"home": "Home", "idea_nav": "Your idea", "guide": "Admin guide", "tools": "Tools", "stories": "Success stories", "about": "About us", "privacy": "Privacy policy", "contact": "Contact us", "badge": "Your AI project coach", "h1a": "Turn your idea into a", "h1b": "startup", "lead": "Idea development, SWOT, BMC, visual identity and Algerian procedures in one platform.", "start": "Get started", "s1": "Describe", "s2": "Develop", "s3": "Launch", "submit": "Submit your idea", "pname": "Project name", "domain": "Sector", "idea": "Your idea", "ph": "Problem, solution and target customer...", "logo": "Project logo (optional)", "up": "Tap or drop an image here", "up2": "PNG or JPG, otherwise we design one", "remove": "Remove image", "go": "Start: develop my idea", "more": "Then choose the other studies:", "pdf": "Download as PDF", "redo": "Regenerate", "dl": "Download logo", "wait": "Analysing... this may take a minute", "short": "Describe your idea first", "ainote": "AI-generated content, check it before relying on it.", "kw": "Sector or keyword", "riv": "Find competitors", "ideas": "Project ideas", "need": "Enter a sector first", "check": "Check on Google", "bot": "AI assistant", "hi": "Hello! Ask me about your project, procedures or funding.", "ask": "Your question", "watch": "Watch on YouTube", "play": "Play video", "search": "Search tutorials", "name": "Your name", "msg": "Your message", "send": "Send by email", "gnote": "Guidance only (December 2026). Check the official source. Videos are published by third parties.", "domains": ["Tech and software", "E-commerce", "Agriculture", "Health", "Education", "Tourism", "Environment and energy", "Industry", "Transport and logistics", "Finance", "Other"], "tasks": ["Develop idea", "SWOT", "BMC", "Brand and logo", "Competitors", "Pros and cons", "Funding", "Guidance"]}}, H = {"ar": ["لمن؟", "الملف المطلوب", "الخطوات", "المدة والرسوم والمزايا"], "fr": ["Pour qui ?", "Dossier", "Étapes", "Délais, frais et avantages"], "en": ["Who is it for?", "Documents", "Steps", "Timing, fees and benefits"]}, GUIDES = [{"icon": "award", "t": {"ar": "وسم \"مشروع مبتكر\"", "fr": "Label « Projet innovant »", "en": "“Innovative project” label"}, "s": {"ar": [["حامل مشروع مبتكر يريد الاعتراف به، ويُسأل عن مرحلته: فكرة، نموذج أولي قيد الإنجاز، نموذج جاهز أو منتج."], ["عرض تقديمي (PitchDeck) وفق النموذج المتاح في الموقع", "عرض مفصل للمشروع (PDF أو PPTX)", "صورة النموذج الأولي", "شهادة احتضان", "السير الذاتية للمؤسسين", "سندات الملكية الفكرية إن وجدت"], ["ادخل إلى صفحة الطلب في startup.dz", "املأ الخانات بالحروف اللاتينية، ووصف المشروع في 400 حرف على الأكثر", "بيّن إن كنت محتضناً أو مسجلاً ضمن القرار 1275", "أرفق الملفات وأرسل الطلب ثم تابع بريدك"], ["المدة والصلاحية: تحقق منها في الموقع الرسمي."]], "fr": [["Porteur d’un projet innovant, au stade idée, prototype en cours, prototype prêt ou produit fini."], ["PitchDeck selon le modèle du site", "Présentation détaillée (PDF ou PPTX)", "Photo du prototype", "Attestation d’incubation", "CV des fondateurs", "Titres de propriété intellectuelle le cas échéant"], ["Ouvrir le formulaire sur startup.dz", "Remplir en caractères latins, description de 400 caractères maximum", "Indiquer l’incubation et l’inscription à l’arrêté 1275", "Joindre les fichiers, envoyer, suivre ses e-mails"], ["Délai et validité : à vérifier sur le site officiel."]], "en": [["Holders of an innovative project at idea, prototype in progress, prototype ready or finished product stage."], ["PitchDeck using the site template", "Detailed presentation (PDF or PPTX)", "Prototype photo", "Incubation certificate", "Founders’ CVs", "Intellectual property titles if any"], ["Open the form on startup.dz", "Fill it in Latin letters, description up to 400 characters", "State your incubator and whether you are under decision 1275", "Attach files, submit and watch your email"], ["Timing and validity: check the official site."]]}, "links": [["https://startup.dz/label-projet/", "startup.dz"]], "v": ["GZbjjZYnrbw", "_yQzBt4-9gM", "ClgfOtbrpQs"], "q": "label projet innovant startup.dz"}, {"icon": "rocket", "t": {"ar": "وسم \"مؤسسة ناشئة\"", "fr": "Label « Startup »", "en": "“Startup” label"}, "s": {"ar": [["شركة خاضعة للقانون الجزائري، عمرها أقل من 8 سنوات، ولا يتجاوز عمالها 250.", "50% على الأقل من رأس المال لأشخاص طبيعيين أو صناديق استثمار معتمدة أو مؤسسات ناشئة.", "المقاول الذاتي والأفراد غير مؤهلين."], ["القانون الأساسي والسجل التجاري", "الحصيلة المالية", "السير الذاتية", "مخطط الأعمال مع إبراز الابتكار وقابلية النمو والفريق"], ["أنشئ الشركة أولاً", "أنشئ حساباً في startup.dz", "املأ الطلب وأرفق الوثائق", "تدرس اللجنة الوطنية الملف"], ["الرد خلال 30 يوماً إذا كان الملف كاملاً، وعند النقص لديك 15 يوماً لاستكماله.", "إعفاء من IRG أو IBS أو IFU لمدة 4 سنوات، مع سنتين إضافيتين عند التجديد."]], "fr": [["Société de droit algérien de moins de 8 ans et 250 salariés au plus.", "Au moins 50 % du capital détenu par des personnes physiques, fonds agréés ou startups labellisées.", "Auto-entrepreneurs et particuliers non éligibles."], ["Statuts et registre du commerce", "Bilans", "CV", "Business plan montrant innovation, potentiel de croissance et équipe"], ["Créer la société", "Ouvrir un compte sur startup.dz", "Remplir la demande et joindre les pièces", "Examen par le comité national"], ["Réponse sous 30 jours si le dossier est complet, 15 jours pour compléter.", "Exonération IRG, IBS ou IFU de 4 ans, plus 2 ans au renouvellement."]], "en": [["Company under Algerian law, under 8 years old, 250 employees at most.", "At least 50% of capital held by individuals, approved funds or labelled startups.", "Auto-entrepreneurs and individuals are not eligible."], ["Statutes and trade register", "Financial statements", "CVs", "Business plan showing innovation, growth potential and team"], ["Create the company", "Open a startup.dz account", "Complete the application and upload documents", "The national committee reviews it"], ["Answer within 30 days if complete; 15 days to add missing items.", "IRG, IBS or IFU exemption for 4 years, plus 2 on renewal."]]}, "links": [["https://startup.dz", "startup.dz"]], "v": ["ClgfOtbrpQs", "GZbjjZYnrbw"], "q": "label startup Algérie dossier"}, {"icon": "building", "t": {"ar": "تأسيس المؤسسة والانطلاق محلياً", "fr": "Créer l’entreprise et se lancer", "en": "Company setup and local launch"}, "s": {"ar": [["كل من اختبر فكرته ويريد البيع رسمياً."], ["بطاقة الهوية", "عقد ملكية أو إيجار للمقر", "القانون الأساسي عند الموثق (للشركات)"], ["اختبر الفكرة مع 20 زبوناً محتملاً", "أنجز نموذجاً أولياً بسيطاً", "اختر الشكل القانوني: مقاول ذاتي، EURL، SARL أو SPA", "السجل التجاري في CNRC ثم البطاقة الجبائية", "حساب بنكي والتصريح لدى CASNOS", "ابدأ بولاية واحدة وقِس النتائج"], ["الرسوم تختلف حسب الشكل القانوني، استشر موثقاً أو محاسباً."]], "fr": [["Toute personne ayant validé son idée et souhaitant vendre officiellement."], ["Pièce d’identité", "Titre ou bail du local", "Statuts notariés (pour les sociétés)"], ["Tester auprès de 20 clients potentiels", "Réaliser un prototype simple", "Choisir : auto-entrepreneur, EURL, SARL ou SPA", "Registre du commerce (CNRC) puis carte fiscale", "Compte bancaire et affiliation CASNOS", "Démarrer dans une wilaya et mesurer"], ["Les frais varient selon la forme juridique ; consultez un notaire ou comptable."]], "en": [["Anyone who validated an idea and wants to sell officially."], ["ID card", "Deed or lease for premises", "Notarised statutes (for companies)"], ["Test with 20 potential customers", "Build a simple prototype", "Choose: auto-entrepreneur, EURL, SARL or SPA", "Trade register (CNRC), then tax card", "Bank account and CASNOS registration", "Start in one province and measure"], ["Fees depend on the legal form; ask a notary or accountant."]]}, "links": [["https://sidjilcom.cnrc.dz", "CNRC Sidjilcom"]], "v": [], "q": "إنشاء شركة في الجزائر السجل التجاري"}, {"icon": "stamp", "t": {"ar": "تسجيل العلامة في INAPI", "fr": "Déposer sa marque à l’INAPI", "en": "Trademark filing at INAPI"}, "s": {"ar": [["صاحب اسم أو شعار يريد احتكار استعماله."], ["بيانات المودع", "صورة العلامة", "قائمة السلع أو الخدمات وأصنافها", "وصل دفع الرسوم"], ["ابحث عن الأسبقية", "أنشئ حساباً واملأ طلب العلامة", "اطبع الاستمارة ووصل الدفع (3 نسخ)", "ادفع ووقّع وأودع الملف في INAPI أو الملحقة"], ["الإيداع 15000 دج (16000 بالألوان) + 2000 دج لكل صنف حتى 3 أصناف، ثم 5000 دج.", "البحث عن الأسبقية ابتداء من 1600 دج.", "الحماية 10 سنوات قابلة للتجديد."]], "fr": [["Titulaire d’un nom ou logo à protéger."], ["Identité du déposant", "Reproduction de la marque", "Produits ou services et classes", "Reçu de paiement"], ["Recherche d’antériorité", "Créer un compte et remplir la demande", "Imprimer formulaire et reçu (3 exemplaires)", "Payer, signer et déposer à l’INAPI ou en annexe"], ["Dépôt 15 000 DA (16 000 en couleur) + 2 000 DA par classe jusqu’à 3, puis 5 000 DA.", "Recherche à partir de 1 600 DA.", "Protection 10 ans renouvelable."]], "en": [["Owners of a name or logo to protect."], ["Applicant details", "Image of the mark", "Goods or services and classes", "Payment receipt"], ["Search for earlier marks", "Create an account and fill in the application", "Print form and receipt (3 copies)", "Pay, sign and file at INAPI or an annex"], ["Filing 15,000 DA (16,000 with colour) + 2,000 DA per class up to 3, then 5,000 DA.", "Search from 1,600 DA.", "Protection 10 years, renewable."]]}, "links": [["https://e-services.inapi.org/markFilingInfoAr", "INAPI e-services"]], "v": ["lCnVDDPyfhM", "fmaB51TtW-M", "O2JVeZQl_O8"], "q": "INAPI تسجيل العلامة"}, {"icon": "shield", "t": {"ar": "كيف تحمي فكرتك", "fr": "Protéger son idée", "en": "Protecting your idea"}, "s": {"ar": [["كل صاحب مشروع. الفكرة المجردة لا تُحمى، بل يُحمى تنفيذها."], ["نسخ مؤرخة من التصاميم والكود", "اتفاقية سرية (NDA)", "عقود تنازل عن الحقوق مع المصممين والمبرمجين"], ["الاسم والشعار: علامة في INAPI", "الاختراع التقني: براءة، ولا تنشره قبل الإيداع", "الكود والمحتوى والتصاميم: حقوق المؤلف لدى ONDA", "وقّع NDA قبل مشاركة التفاصيل"], ["الرسوم تختلف حسب نوع الحماية."]], "fr": [["Tout porteur de projet. L’idée seule n’est pas protégeable, sa réalisation oui."], ["Versions datées des maquettes et du code", "Accord de confidentialité (NDA)", "Cessions de droits avec designers et développeurs"], ["Nom et logo : marque à l’INAPI", "Invention : brevet, sans divulgation préalable", "Code et contenus : droit d’auteur (ONDA)", "Signer un NDA avant de partager"], ["Frais variables selon la protection."]], "en": [["Every founder. A bare idea is not protectable, its execution is."], ["Dated versions of designs and code", "Non-disclosure agreement (NDA)", "Rights assignment with designers and developers"], ["Name and logo: trademark at INAPI", "Invention: patent, do not disclose before filing", "Code and content: copyright (ONDA)", "Sign an NDA before sharing details"], ["Fees depend on the protection type."]]}, "links": [["https://www.inapi.org", "INAPI"], ["https://www.onda.dz", "ONDA"]], "v": ["O2JVeZQl_O8"], "q": "حماية الملكية الفكرية الجزائر"}, {"icon": "cap", "t": {"ar": "القرار الوزاري 1275 (للطلبة)", "fr": "Arrêté 1275 (étudiants)", "en": "Decision 1275 (students)"}, "s": {"ar": [["طالب في سنة التخرج لديه فكرة قابلة لأن تصبح مؤسسة ناشئة أو براءة اختراع."], ["بطاقة الطالب", "وصف المشروع", "مذكرة على شكل مشروع (مع BMC ونموذج أولي)"], ["اتصل بحاضنة الأعمال أو دار المقاولاتية في جامعتك", "سجّل المشروع في الآجال المعلنة", "تُعيَّن لجنة تأطير", "أنجز المذكرة وناقشها أمام لجنة"], ["تحصل على الشهادة الجامعية مع شهادة \"مؤسسة ناشئة\" أو \"براءة اختراع\".", "هذه الشهادة لا تمنح إعفاءات ولا تمويلاً، فذلك خاص بوسم startup.dz."]], "fr": [["Étudiant en fin de cycle avec une idée de startup ou d’invention."], ["Carte d’étudiant", "Description du projet", "Mémoire sous forme de projet (BMC et prototype)"], ["Contacter l’incubateur ou la maison de l’entrepreneuriat", "S’inscrire dans les délais", "Un comité d’encadrement est désigné", "Rédiger et soutenir"], ["Diplôme avec attestation « Startup » ou « Brevet ».", "Elle ne donne ni exonération ni financement : cela relève du label startup.dz."]], "en": [["Final-year students with a startup or patent idea."], ["Student card", "Project description", "Thesis written as a project (BMC and prototype)"], ["Contact your university incubator or entrepreneurship house", "Register before the deadline", "A supervision committee is formed", "Write and defend"], ["Degree plus a “Startup” or “Patent” certificate.", "It gives no tax exemption or funding; that comes with the startup.dz label."]]}, "links": [["https://istm.univ-setif.dz/graduation/arrete-1275", "Univ. Sétif"], ["https://www.univ-usto.dz/diplome-startup/", "USTO"]], "v": ["IRABOy63HNM", "IVEwQvlgHmE", "9-u3-W4Q_CE"], "q": "القرار 1275 مؤسسة ناشئة"}, {"icon": "wallet", "t": {"ar": "التمويل والنموذج الأولي", "fr": "Financement et prototype", "en": "Funding and prototype"}, "s": {"ar": [["من يحتاج إلى مال أو ورشة لإنجاز نموذجه."], ["مخطط الأعمال", "عرض تقديمي", "تقدير التكاليف والإيرادات"], ["CDE ودار المقاولاتية: التكوين والمرافقة", "الحاضنات و FabLab: إنجاز النموذج الأولي", "ASF: الصندوق الجزائري لتمويل المؤسسات الناشئة", "NESDA و ANGEM: دعم المشاريع والقروض المصغرة"], ["المبالغ والشروط تحددها كل هيئة، تأكد منها مباشرة."]], "fr": [["Ceux qui ont besoin de fonds ou d’un atelier."], ["Business plan", "Présentation", "Estimation des coûts et revenus"], ["CDE : formation et accompagnement", "Incubateurs et FabLab : prototype", "ASF : fonds algérien de financement des startups", "NESDA et ANGEM : aide aux projets et microcrédit"], ["Montants et conditions à vérifier auprès de chaque organisme."]], "en": [["Founders needing money or a workshop."], ["Business plan", "Pitch deck", "Cost and revenue estimate"], ["CDE: training and mentoring", "Incubators and FabLabs: prototyping", "ASF: Algerian Startup Fund", "NESDA and ANGEM: project support and microcredit"], ["Check amounts and conditions with each body."]]}, "links": [["https://www.asf.dz", "ASF"], ["https://www.nesda.dz", "NESDA"], ["https://www.angem.dz", "ANGEM"]], "v": [], "q": "Algerian Startup Fund NESDA تمويل المشاريع"}], PAGES = {"ar": {"about": "idea go منصة جزائرية تساعد أصحاب الأفكار على تطويرها وفهم خطوات تحويلها إلى مؤسسة. طوّرها krelouf Aboubakr. المنصة ليست جهة رسمية.", "privacy": ["عند التسجيل نحفظ بريدك واسمك وعدد محاولاتك في Google Firebase، ويستطيع مدير المنصة الاطلاع عليها. نستعمل Firebase Analytics لإحصاء الزيارات.", "تمر طلبات الذكاء الاصطناعي عبر خادم وسيط في Cloudflare.", "نص فكرتك وأسئلتك يُرسل إلى خدمة OpenRouter ومزودي النماذج، وقد يحتفظ بعضهم به أو يستعمله للتدريب. لا تكتب أسراراً أو معلومات شخصية.", "صورة الشعار التي ترفعها تبقى في جهازك.", "فيديوهات YouTube وخطوط Google تخضع لسياسات Google."]}, "fr": {"about": "idea go est une plateforme algérienne qui aide à développer une idée et à comprendre les démarches. Créée par krelouf Aboubakr. Ce n’est pas un organisme officiel.", "privacy": ["À l’inscription, votre e-mail, nom et nombre d’essais sont enregistrés dans Google Firebase et visibles par l’administrateur. Firebase Analytics mesure les visites.", "Les requêtes IA passent par un relais Cloudflare.", "Votre idée et vos questions sont envoyées à OpenRouter et aux fournisseurs de modèles, qui peuvent les conserver ou les utiliser pour l’entraînement. N’écrivez aucun secret ni donnée personnelle.", "Le logo importé reste sur votre appareil.", "Les vidéos YouTube et polices Google suivent les politiques de Google."]}, "en": {"about": "idea go is an Algerian platform that helps develop ideas and understand the steps to a company. Built by krelouf Aboubakr. It is not an official body.", "privacy": ["When you sign up, your email, name and attempt count are stored in Google Firebase and visible to the administrator. Firebase Analytics measures visits.", "AI requests pass through a Cloudflare relay.", "Your idea and questions are sent to OpenRouter and model providers, who may keep them or use them for training. Do not enter secrets or personal data.", "The logo you upload stays on your device.", "YouTube videos and Google Fonts follow Google’s policies."]}};
+for(const [l,v] of Object.entries({"ar": {"signTitle": "سجّل للمتابعة", "signLead": "لديك 5 محاولات مجانية", "google": "المتابعة باستخدام Google", "email": "البريد الإلكتروني", "login": "دخول", "logout": "خروج", "signup": "إنشاء حساب جديد", "locked": "سجّل الدخول لاستعمال أدوات الأفكار", "left": "المحاولات المتبقية", "limit": "انتهت محاولاتك المجانية", "payTitle": "انتهت محاولاتك المجانية", "payLead": "اختر طريقة الدفع للمتابعة", "payGo": "متابعة الدفع", "soon": "الدفع الإلكتروني غير مفعّل بعد. راسلنا:", "needHost": "تسجيل الدخول لا يعمل من ملف محلي، يجب رفع الموقع على استضافة.", "noWorker": "الذكاء الاصطناعي غير مربوط بعد (WORKER_URL).", "profile": "تعذّر تحميل حسابك", "or": "أو بالبريد الإلكتروني", "pass": "كلمة السر"}, "fr": {"signTitle": "Connectez-vous", "signLead": "5 essais gratuits", "google": "Continuer avec Google", "email": "E-mail", "login": "Connexion", "logout": "Sortir", "signup": "Créer un compte", "locked": "Connectez-vous pour utiliser les outils", "left": "Essais restants", "limit": "Essais gratuits épuisés", "payTitle": "Essais gratuits épuisés", "payLead": "Choisissez un moyen de paiement", "payGo": "Continuer", "soon": "Le paiement en ligne n’est pas encore activé. Écrivez-nous :", "needHost": "La connexion ne fonctionne pas depuis un fichier local : hébergez le site.", "noWorker": "IA non reliée (WORKER_URL).", "profile": "Impossible de charger le compte", "or": "ou par e-mail", "pass": "Mot de passe"}, "en": {"signTitle": "Sign in to continue", "signLead": "You get 5 free attempts", "google": "Continue with Google", "email": "Email", "login": "Sign in", "logout": "Sign out", "signup": "Create an account", "locked": "Sign in to use the idea tools", "left": "Attempts left", "limit": "Free attempts used up", "payTitle": "Free attempts used up", "payLead": "Choose a payment method", "payGo": "Continue", "soon": "Online payment is not active yet. Email us:", "needHost": "Sign-in does not work from a local file: host the site.", "noWorker": "AI not connected yet (WORKER_URL).", "profile": "Could not load your account", "or": "or with email", "pass": "Password"}})) Object.assign(UI[l], v);
+for(const [l,v] of Object.entries({"ar": {"fullName": "الاسم الكامل", "pass2": "تأكيد كلمة السر", "agree": "أوافق على سياسة الخصوصية", "create": "إنشاء الحساب", "haveAcc": "لدي حساب بالفعل", "forgot": "نسيت كلمة السر؟", "gAgree": "بالمتابعة فإنك توافق على سياسة الخصوصية", "mismatch": "كلمتا السر غير متطابقتين", "robot": "يرجى إكمال التحقق", "eUsed": "هذا البريد مسجل من قبل", "eBad": "البريد أو كلمة السر غير صحيحة", "eWeak": "كلمة السر ضعيفة (6 أحرف على الأقل)", "eMail": "أدخل بريداً إلكترونياً صحيحاً", "eMany": "محاولات كثيرة، حاول لاحقاً", "resetSent": "أرسلنا رابط إعادة التعيين إلى بريدك", "unavailable": "الخدمة غير متاحة حالياً، حاول لاحقاً", "soon": "لتفعيل الاشتراك راسلنا:", "gnote": "معلومات توجيهية، تأكد من المصدر الرسمي."}, "fr": {"fullName": "Nom complet", "pass2": "Confirmer le mot de passe", "agree": "J’accepte la politique de confidentialité", "create": "Créer mon compte", "haveAcc": "J’ai déjà un compte", "forgot": "Mot de passe oublié ?", "gAgree": "En continuant, vous acceptez la politique de confidentialité", "mismatch": "Les mots de passe ne correspondent pas", "robot": "Veuillez valider la vérification", "eUsed": "E-mail déjà utilisé", "eBad": "E-mail ou mot de passe incorrect", "eWeak": "Mot de passe trop faible (6 caractères min.)", "eMail": "Saisissez un e-mail valide", "eMany": "Trop d’essais, réessayez plus tard", "resetSent": "Lien de réinitialisation envoyé", "unavailable": "Service momentanément indisponible", "soon": "Pour activer l’abonnement, écrivez-nous :", "gnote": "Informations indicatives, vérifiez la source officielle."}, "en": {"fullName": "Full name", "pass2": "Confirm password", "agree": "I accept the privacy policy", "create": "Create account", "haveAcc": "I already have an account", "forgot": "Forgot password?", "gAgree": "By continuing you accept the privacy policy", "mismatch": "Passwords do not match", "robot": "Please complete the verification", "eUsed": "Email already registered", "eBad": "Wrong email or password", "eWeak": "Password too weak (6 characters min.)", "eMail": "Enter a valid email", "eMany": "Too many attempts, try later", "resetSent": "Reset link sent to your email", "unavailable": "Service unavailable, try again later", "soon": "To activate a subscription, email us:", "gnote": "Guidance only, check the official source."}})) Object.assign(UI[l], v);
+const $ = id => document.getElementById(id);
+const all = s => document.querySelectorAll(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const KEYS = ["dev","swot","bmc","brand","rivals","pros","fund","road"], ICONS = ["rocket","chart","grid","pen","target","scale","wallet","compass"];
+const PROMPTS = ["طوّر الفكرة: المشكلة، الحل المحسّن، الزبون المستهدف، ميزات النموذج الأولي، خطة 90 يوم.","أنجز تحليل SWOT في 4 بطاقات.","أنجز Business Model Canvas في 9 بطاقات بالخانات التسع.","","اذكر المنافسين المباشرين وغير المباشرين في الجزائر والعالم وكيف تتميز عنهم. اذكر فقط ما أنت متأكد من وجوده.","قيّم الفكرة بصراحة: الإيجابيات، السلبيات، المخاطر وكيف تعالجها.","اقترح مصادر تمويل وطرق إنجاز النموذج الأولي (ASF، CDE، الحاضنات، FabLab، NESDA) بدون مبالغ غير مؤكدة.","أعطني توجيهات مرتبة للانطلاق في السوق المحلي والحصول على وسم مشروع مبتكر."];
+let lang = "ar", domain = 0, current = null, logo = "", results = {}, epoch = 0;
+try{ const l = localStorage.getItem("ig_lang"); if(UI[l]) lang = l }catch{}
+const t = k => UI[lang][k];
+
+/* ---------- AI ---------- */
+async function ai(messages, type = "study"){
+  if(!WORKER_URL) throw new Error(t("unavailable"));
+  const headers = {"Content-Type":"application/json"};
+  if(type === "study") headers.Authorization = "Bearer " + await fb.auth.currentUser.getIdToken();
+  let timer; const late = new Promise((_, no) => timer = setTimeout(() => no(new Error("Timeout")), 120000));
+  try{
+    const r = await Promise.race([late, fetch(WORKER_URL, {method:"POST", headers, body:JSON.stringify({type, lang, messages})})]);
+    const d = await Promise.race([late, r.json().catch(() => ({}))]);
+    if(r.status === 402){ openPay(); throw new Error(t("limit")); }
+    if(!r.ok || !d.text){ console.error(r.status, d.error); throw new Error(t("unavailable")); }
+    return d.text;
+  } finally { clearTimeout(timer) }
+}
+function json(s){ try{ return JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}")+1)) }catch{ throw new Error("Invalid response, retry") } }
+const cards = o => '<div class="grid">' + [].concat(o.cards || []).map(c => `<div class="card"><h3>${esc(c.title)}</h3><ul>${[].concat(c.items || []).map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("") + "</div>";
+const FORMAT = ' Reply with JSON only: {"cards":[{"title":"...","items":["..."]}]}';
+const context = () => `Project: ${$("name").value || "-"}\nSector: ${UI.en.domains[domain]}\nIdea: ${$("idea").value}`;
+const loading = () => `<div class="loader"></div><p class="note">${t("wait")}</p>`;
+
+async function brandHTML(own){
+  const d = json(await ai([{role:"user", content: context() + `\nDesign a visual identity. JSON only: {"slogan":"","colors":["#RRGGBB"],"fonts":[""],"style":""${own ? "" : ',"svg":"a simple SVG logo with xmlns and viewBox=\\"0 0 200 200\\""'}}`}]));
+  const colors = [].concat(d.colors || []).filter(c => /^#[0-9a-f]{6}$/i.test(c));
+  let src = own;
+  if(!src && String(d.svg).trim().startsWith("<svg")) src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(d.svg);
+  return `<div class="card" style="text-align:center">${src ? `<img class="logoimg" src="${esc(src)}" alt="logo">` : ""}
+    ${src && !own ? `<p class="links" style="justify-content:center"><a href="${esc(src)}" download="logo.svg">${icon("down")} ${t("dl")}</a></p>` : ""}
+    <h3>${esc(d.slogan)}</h3><div>${colors.map(c => `<span class="sw" style="background:${c}"></span><small dir="ltr">${c}</small>`).join("")}</div>
+    <p>${esc([].concat(d.fonts || []).join(" · "))}</p><p>${esc(d.style)}</p></div>`;
+}
+function paint(k){
+  $("out").innerHTML = results[k] + `<p style="text-align:center;margin-top:12px"><button id="redo">${icon("redo")} ${t("redo")}</button></p><p class="note">${t("ainote")}</p>`;
+  $("redo").onclick = () => { if(!allowed()) return; delete results[k]; run(k) };
+}
+const pending = {};
+const tabs = () => all("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.k === current));
+async function run(k){
+  current = k; tabs();
+  if($("idea").value.trim().length < 15){ $("out").innerHTML = `<p class="err">${t("short")}</p>`; return $("idea").focus(); }
+  if(results[k]) return paint(k);
+  if(!pending[k] && !allowed(() => run(k))) return;
+  $("out").innerHTML = loading();
+  const at = epoch;
+  const job = pending[k] ||= (k === "brand" ? brandHTML(logo) : ai([{role:"user", content: context() + "\n\n" + PROMPTS[KEYS.indexOf(k)] + FORMAT}]).then(x => cards(json(x))));
+  try{
+    const html = await job;
+    if(at !== epoch) return;               // تغيّرت البيانات أثناء التوليد
+    results[k] = html; $("pdf").hidden = false; if(current === k) paint(k);
+  }catch(e){ if(at === epoch && current === k) $("out").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  finally{ if(pending[k] === job) delete pending[k]; }
+}
+function reset(){ epoch++; results = {}; current = null; for(const k in pending) delete pending[k]; $("out").innerHTML = ""; $("pdf").hidden = true; tabs(); }
+["name","idea"].forEach(i => $(i).addEventListener("input", reset));
+$("go").onclick = () => { run("dev"); $("out").scrollIntoView({block:"center"}); };
+
+/* ---------- الحساب وحد المحاولات ---------- */
+let fb = null, me = null, after = null, ready = false;
+try{
+  firebase.initializeApp(firebaseConfig);
+  fb = {auth:firebase.auth(), db:firebase.firestore()};
+  try{ if(location.protocol === "https:") firebase.analytics() }catch{}
+}catch(e){ console.error(e) }
+const left = () => me?.plan === "pro" ? Infinity : Math.max(0, LIMIT - (me?.uses || 0));
+function drawAccount(){
+  const u = fb?.auth.currentUser;
+  $("acct").textContent = u ? t("logout") : t("login");
+  $("quota").textContent = !u ? t("locked") : !me ? "" : me.plan === "pro" ? "PRO" : `${t("left")}: ${left()} / ${LIMIT}`;
+}
+const shutOv = () => { $("authOv").hidden = $("payOv").hidden = true };
+function openAuth(next){ after = next || null; setMode(false); $("authOv").hidden = false; }
+function openPay(){ $("payMsg").textContent = ""; $("payGo").disabled = true; all("[data-pay]").forEach(x => x.setAttribute("aria-pressed","false")); $("payOv").hidden = false; }
+/* true إذا كان المستخدم مسجلاً وعنده محاولات */
+function allowed(again){
+  if(!fb?.auth.currentUser){ openAuth(again); return false; }
+  if(!me){ $("out").innerHTML = `<p class="err">${t("profile")}</p>`; return false; }
+  if(left() <= 0){ openPay(); return false; }
+  return true;
+}
+let unsub = null;
+if(fb) fb.auth.onAuthStateChanged(async u => {
+  unsub?.(); unsub = null; me = null; reset(); $("tout").innerHTML = ""; drawAccount();
+  if(!u) return;
+  const ref = fb.db.collection("users").doc(u.uid), now = firebase.firestore.FieldValue.serverTimestamp;
+  try{
+    const s = await ref.get();
+    if(!s.exists) await ref.set({email:u.email, name:newName || u.displayName || "", uses:0, plan:"free", createdAt:now(), consentAt:now()});
+    unsub = ref.onSnapshot(d => {
+      me = d.data(); drawAccount();
+      if(after){ const f = after; after = null; f(); }
+    });
+    shutOv();
+  }catch(e){ console.error(e); $("quota").textContent = t("profile"); }
+});
+const ERR = {"auth/email-already-in-use":"eUsed","auth/invalid-credential":"eBad","auth/wrong-password":"eBad","auth/user-not-found":"eBad","auth/weak-password":"eWeak","auth/invalid-email":"eMail","auth/too-many-requests":"eMany"};
+const authErr = e => { console.error(e); $("aerr").textContent = t(ERR[e.code] || "unavailable") };
+$("gbtn").onclick = () => fb ? fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(authErr) : authErr({code:"firebase"});
+let isSignup = false, newName = "", widget = null;
+function setMode(v){
+  isSignup = v; $("aerr").textContent = "";
+  all("#eform .su").forEach(e => e.hidden = !v);
+  $("fn").required = $("pw2").required = $("ok").required = v;
+  $("pw").autocomplete = v ? "new-password" : "current-password";
+  $("submitBtn").textContent = t(v ? "create" : "login");
+  $("signup").textContent = t(v ? "haveAcc" : "signup");
+  $("forgot").hidden = v;
+  $("pp2").innerHTML = PAGES[lang].privacy.map(x => `<li>${x}</li>`).join("");
+  if(v && TURNSTILE_SITE_KEY && window.turnstile){
+    if(widget === null) widget = turnstile.render("#captcha", {sitekey:TURNSTILE_SITE_KEY, language:lang});
+    else turnstile.reset(widget);
+  }
+}
+async function human(){
+  if(!TURNSTILE_SITE_KEY) return true;
+  const token = window.turnstile && widget !== null && turnstile.getResponse(widget);
+  if(!token) return false;
+  const res = await fetch(WORKER_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({type:"captcha", token})});
+  turnstile.reset(widget);
+  return res.ok;
+}
+$("signup").onclick = () => setMode(!isSignup);
+$("eform").onsubmit = async e => {
+  e.preventDefault(); $("aerr").textContent = "";
+  if(!fb) return authErr({code:"firebase"});
+  if(isSignup && $("pw").value !== $("pw2").value) return $("aerr").textContent = t("mismatch");
+  $("submitBtn").disabled = true;
+  try{
+    if(!isSignup) await fb.auth.signInWithEmailAndPassword($("em").value, $("pw").value);
+    else if(!await human()) $("aerr").textContent = t("robot");
+    else {
+      newName = $("fn").value.trim();
+      const c = await fb.auth.createUserWithEmailAndPassword($("em").value, $("pw").value);
+      await c.user.updateProfile({displayName:newName});
+    }
+  }catch(err){ authErr(err) }
+  $("submitBtn").disabled = false;
+};
+$("forgot").onclick = () => {
+  if(!$("em").value || !$("em").checkValidity()) return $("aerr").textContent = t("eMail");
+  fb?.auth.sendPasswordResetEmail($("em").value).then(() => $("aerr").textContent = t("resetSent")).catch(authErr);
+};
+$("acct").onclick = () => fb?.auth.currentUser ? fb.auth.signOut() : openAuth();
+all("[data-close]").forEach(b => b.onclick = () => { after = null; shutOv() });
+all("[data-pay]").forEach(b => b.onclick = () => { all("[data-pay]").forEach(x => x.setAttribute("aria-pressed", x === b)); $("payGo").disabled = false; $("payMsg").textContent = ""; });
+$("payGo").onclick = () => { const m = document.querySelector('[data-pay][aria-pressed=true]').dataset.pay;
+  $("payMsg").innerHTML = `${t("soon")} <a style="color:#2fe0cc" href="mailto:krelouf@yahoo.com?subject=${encodeURIComponent("idea go PRO - " + m)}">krelouf@yahoo.com</a>`; };
+
+/* ---------- PDF: نافذة الطباعة ثم "حفظ بصيغة PDF" ---------- */
+$("pdf").onclick = () => {
+  $("printArea").innerHTML = `<h1>idea go · ${esc($("name").value)}</h1><p>${esc($("idea").value)}</p>` +
+    KEYS.map((k,i) => results[k] ? `<h2>${esc(t("tasks")[i])}</h2>${results[k]}` : "").join("") + `<p>${t("ainote")}</p>`;
+  $("printArea").querySelectorAll(".links").forEach(x => x.remove());
+  setTimeout(() => print(), 250);
+};
+
+/* ---------- القائمة المنسدلة ورفع الصورة ---------- */
+function drawDD(){
+  $("ddv").textContent = t("domains")[domain];
+  $("ddl").innerHTML = t("domains").map((d,i) => `<li><button type="button" role="option" aria-selected="${i===domain}" data-i="${i}">${esc(d)}</button></li>`).join("");
+}
+const openDD = v => { $("ddl").hidden = !v; $("ddb").setAttribute("aria-expanded", v) };
+$("ddb").onclick = () => openDD($("ddl").hidden);
+$("ddl").onclick = e => { const b = e.target.closest("[data-i]"); if(!b) return; domain = +b.dataset.i; drawDD(); openDD(false); reset(); };
+document.addEventListener("click", e => { if(!e.composedPath().some(n => n.classList?.contains("dd"))) openDD(false) });
+function setLogo(f){
+  if(f && !f.type.startsWith("image/")) return;
+  const done = src => { logo = src; $("preview").src = src; $("preview").hidden = $("rm").hidden = !src; $("drop").hidden = !!src; reset(); };
+  if(!f){ $("file").value = ""; return done(""); }
+  const r = new FileReader(); r.onload = () => done(r.result); r.readAsDataURL(f);
+}
+$("file").onchange = e => setLogo(e.target.files[0]);
+$("rm").onclick = () => setLogo(null);
+$("drop").ondragover = e => { e.preventDefault(); $("drop").classList.add("over") };
+$("drop").ondragleave = () => $("drop").classList.remove("over");
+$("drop").ondrop = e => { e.preventDefault(); $("drop").classList.remove("over"); setLogo(e.dataTransfer.files[0]) };
+
+/* ---------- الدليل والفيديو ---------- */
+function player(box, id){
+  box.innerHTML = `<iframe class="vid" title="YouTube" src="https://www.youtube.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div class="links"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">${icon("link")} ${t("watch")}</a></div>`;
+}
+function drawGuides(){
+  $("glist").innerHTML = GUIDES.map((g,i) => `<details data-g="${i}"><summary><span class="ib">${icon(g.icon)}</span>${g.t[lang]}</summary>
+    ${g.s[lang].map((list,n) => { const tag = n === 2 ? "ol" : "ul"; return `<h4>${H[lang][n]}</h4><${tag}>${list.map(x => `<li>${x}</li>`).join("")}</${tag}>` }).join("")}
+    <div class="links">${g.links.map(([u,n]) => `<a target="_blank" rel="noopener" href="${u}">${icon("link")} ${n}</a>`).join("")}
+    <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.q)}">${icon("search")} ${t("search")}</a></div>
+    ${g.v.length ? `<div class="links">${g.v.map((v,n) => `<button type="button" data-v="${v}">${icon("play")} ${t("play")} ${n+1}</button>`).join("")}</div><div class="box"></div>` : ""}</details>`).join("");
+  all("#glist details").forEach(d => {
+    const g = GUIDES[d.dataset.g], box = d.querySelector(".box");
+    d.ontoggle = () => {
+      if(!box) return;
+      if(!d.open){ box.innerHTML = ""; return; }
+      all("#glist details").forEach(o => { if(o !== d) o.open = false });
+      player(box, g.v[0]);              // تشغيل تلقائي (بدون صوت) عند فتح القسم
+    };
+    d.querySelectorAll("[data-v]").forEach(b => b.onclick = () => player(box, b.dataset.v));
+  });
+}
+const STORIES = [["rocket","Yassir",{ar:"مؤسسة جزائرية بدأت بخدمة النقل ثم توسعت إلى التوصيل. الدرس: حل مشكلة يومية.",fr:"Entreprise algérienne partie du transport puis étendue à la livraison. Leçon : résoudre un problème quotidien.",en:"Algerian company that started with rides, then added delivery. Lesson: solve a daily problem."}],
+ ["pen","Canva",{ar:"بدأت مؤسِّستها بأداة لتصميم كتب التخرج. الدرس: ابدأ بسوق صغير.",fr:"Sa fondatrice a débuté avec un outil d’albums scolaires. Leçon : commencer par une niche.",en:"Its founder began with a school yearbook tool. Lesson: start with a niche."}],
+ ["building","Airbnb",{ar:"بدأت بكراء أفرشة هوائية في شقة المؤسسين. الدرس: جرّب بأقل تكلفة.",fr:"Elle a commencé avec des matelas gonflables chez les fondateurs. Leçon : tester à moindre coût.",en:"It began with air mattresses in the founders’ flat. Lesson: test cheaply."}]];
+
+/* ---------- اللغة ---------- */
+function setLang(l){
+  lang = l; try{ localStorage.setItem("ig_lang", l) }catch{}
+  document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  all("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  all("[data-p]").forEach(e => e.placeholder = t(e.dataset.p));
+  all(".langs button").forEach(b => b.classList.toggle("on", b.dataset.l === l));
+  $("tabs").innerHTML = KEYS.map((k,i) => `<button type="button" data-k="${k}">${icon(ICONS[i])}${t("tasks")[i]}</button>`).join("");
+  all("#tabs button").forEach(b => b.onclick = () => run(b.dataset.k));
+  $("slist").innerHTML = STORIES.map(([i,n,d]) => `<div class="card"><span class="ib">${icon(i)}</span><h3>${n}</h3><p>${d[l]}</p></div>`).join("");
+  $("aboutText").textContent = PAGES[l].about;
+  $("privacyList").innerHTML = PAGES[l].privacy.map(x => `<li>${x}</li>`).join("");
+  $("tout").innerHTML = ""; drawDD(); drawGuides(); reset(); drawAccount();
+}
+all(".langs button").forEach(b => b.onclick = () => setLang(b.dataset.l));
+
+/* ---------- القائمة الجانبية ---------- */
+$("menu").onclick = () => document.body.classList.add("open");
+const shut = () => document.body.classList.remove("open");
+$("close").onclick = $("shade").onclick = shut;
+all("#side a").forEach(a => a.onclick = shut);
+addEventListener("keydown", e => { if(e.key === "Escape"){ shut(); openDD(false) } });
+$("cform").onsubmit = e => { e.preventDefault(); location.href = `mailto:krelouf@yahoo.com?subject=${encodeURIComponent("idea go - " + $("cname").value)}&body=${encodeURIComponent($("cmsg").value)}`; };
+
+/* ---------- الأدوات ---------- */
+all("[data-tool]").forEach(b => b.onclick = async () => {
+  const q = $("q").value.trim(), out = $("tout");
+  if(!q) return out.innerHTML = `<p class="err">${t("need")}</p>`;
+  if(!allowed(() => b.click())) return;
+  all("[data-tool]").forEach(x => x.disabled = true); out.innerHTML = loading();
+  try{
+    const p = b.dataset.tool === "rivals" ? `List known competitors (Algeria then worldwide) in: ${q}.` : `Suggest 5 startup ideas feasible in Algeria in: ${q}.`;
+    out.innerHTML = cards(json(await ai([{role:"user", content: p + FORMAT}]))) + `<p class="note"><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(q + " Algérie startup")}">${t("check")}</a></p>`;
+  }catch(e){ out.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  all("[data-tool]").forEach(x => x.disabled = false);
+});
+
+/* ---------- المساعد ---------- */
+const chatLog = []; let chatting = false;
+const bubble = (s, cls="") => { const d = document.createElement("div"); d.className = "m " + cls; d.textContent = s; $("msgs").append(d); d.scrollIntoView({block:"nearest"}); return d; };
+$("fab").onclick = () => $("chat").classList.toggle("open");
+$("cf").onsubmit = async e => {
+  e.preventDefault();
+  const q = $("ci").value.trim(); if(!q || chatting) return;
+  chatting = true; $("ci").value = ""; bubble(q, "me"); const d = bubble("...");
+  try{
+    const extra = $("idea").value ? [{role:"user", content:"My project:\n" + context()}] : [];
+    const a = await ai([...extra, ...chatLog.slice(-8), {role:"user",content:q}], "chat");
+    d.textContent = a; chatLog.push({role:"user",content:q},{role:"assistant",content:a});
+  }catch(err){ d.textContent = err.message; }
+  chatting = false;
+};
+setLang(lang);
+</script>
+</body>
+</html>
