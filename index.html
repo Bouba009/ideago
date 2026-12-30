@@ -296,8 +296,6 @@ body.logged header,body.logged .steps{display:none}
 <script>
 "use strict";
 const WORKER_URL = "";
-// مؤقت: المفتاح ظاهر لكل زائر. عند ربط الـWorker ضع رابطه أعلاه واحذف المفتاح
-const DIRECT_KEY = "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";
 const TURNSTILE_SITE_KEY = "";
 const firebaseConfig = {apiKey:"AIzaSyAEeQam06ADhrSLTelCDEkHt8ycs3IUsAk",authDomain:"ideago-c6d61.firebaseapp.com",projectId:"ideago-c6d61",storageBucket:"ideago-c6d61.firebasestorage.app",messagingSenderId:"95194288729",appId:"1:95194288729:web:d0c6c82fa38ba266add748",measurementId:"G-1GE05M3XDD"};
 let LIMIT = 5;
@@ -334,11 +332,13 @@ async function direct(messages, type){
   if(siteCfg.maintenance || (chat && siteCfg.chatOn === false)) throw new Error(t("unavailable"));
   const system = "You are a startup advisor in Algeria" + (chat ? "; only discuss projects, startups and related procedures" : "") +
     ". Do not invent figures, laws or companies; say when unsure. Always answer in " + ({ar:"Modern Standard Arabic",fr:"French",en:"English"}[lang]) + ".";
+  const api = (await fb.db.collection("config").doc("ai").get()).data();   // يضيفه المدير من لوحة التحكم
+  if(!api?.key) throw new Error(t("unavailable") + " (no-api)");
   let timer; const late = new Promise((_, no) => timer = setTimeout(() => no(new Error("Timeout")), 120000));
   try{
-    const r = await Promise.race([late, fetch("https://openrouter.ai/api/v1/chat/completions", {method:"POST",
-      headers:{Authorization:"Bearer " + DIRECT_KEY, "Content-Type":"application/json"},
-      body: JSON.stringify({model:"openrouter/free", max_tokens: chat ? 900 : 3000, messages:[{role:"system",content:system}, ...messages]})})]);
+    const r = await Promise.race([late, fetch(api.url, {method:"POST",
+      headers:{Authorization:"Bearer " + api.key, "Content-Type":"application/json"},
+      body: JSON.stringify({model:api.model, max_tokens: chat ? 900 : 3000, messages:[{role:"system",content:system}, ...messages]})})]);
     const d = await Promise.race([late, r.json().catch(() => ({}))]);
     const text = d.choices?.[0]?.message?.content;
     if(!text){ console.error(r.status, d.error); throw new Error(`${t("unavailable")} (${r.status} ${d.error?.message || ""})`); }
