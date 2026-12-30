@@ -202,6 +202,36 @@ footer{padding-bottom:100px!important}
 @keyframes ring{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(1.6);opacity:0}}
 @keyframes wig{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-16deg)}84%{transform:rotate(14deg)}92%{transform:rotate(-6deg)}}
 @media (prefers-reduced-motion:reduce){.social a,.social a::after,.social i{animation:none}}
+.svgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin:14px 0}
+.sv{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:16px 8px;border:1.5px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:.83rem;cursor:pointer;transition:.25s}
+.sv .i{width:30px;height:30px;color:var(--p)}.sv:hover,.sv.on{transform:translateY(-4px);border-color:var(--p);box-shadow:0 14px 28px -16px var(--p)}
+.crs h3{margin:8px 0 4px}.crs p{white-space:pre-wrap}.crs .btn{width:100%;margin-top:10px}.btn:disabled{opacity:.55}
+.crs .buy{background:linear-gradient(120deg,#ff8a3d,#ffb454);color:#201000}
+#crFilter button.on{background:var(--ink);color:#fff}
+#buyOv,#crOv{z-index:90}#doneOv{z-index:130;animation:up .3s both}
+.price{font-size:1.6rem!important;font-weight:900;color:#2fe0cc!important}
+.payinfo{white-space:pre-wrap;background:#ffffff1c;border-radius:12px;padding:10px;margin-bottom:10px;font-size:.88rem;overflow-wrap:anywhere}
+.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:8px}.ctext{white-space:pre-wrap}#crBody .btn{width:100%;margin-top:8px}
+.done{text-align:center}.tick svg{width:96px;height:96px;fill:none;stroke:#2fe0cc;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.tick circle{stroke-dasharray:151;stroke-dashoffset:151;animation:draw .7s .1s forwards}
+.tick path{stroke-dasharray:36;stroke-dashoffset:36;animation:draw .45s .75s forwards}
+.done .tick{display:inline-block;animation:pop .5s 1.1s both}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{50%{transform:scale(1.15)}}
+.slides{display:grid}.slide{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s,visibility .6s;align-self:center}
+.slide.on{visibility:visible;opacity:1;transform:none}
+header .htitle{font-size:clamp(2.1rem,7vw,3.6rem);font-weight:900;line-height:1.35;margin:16px 0 10px;color:#fff;text-align:start}
+.sdots{display:flex;gap:8px;margin-top:20px}.sdots button{width:10px;height:10px;padding:0;border:0;border-radius:10px;background:#ffffff45;cursor:pointer;transition:.3s}
+.sdots button.on{width:30px;background:linear-gradient(90deg,var(--p),var(--p2))}
+#slider{min-width:0;touch-action:pan-y}
+.mq{overflow:hidden;direction:ltr;margin:14px 0;padding:6px 0 14px}
+.mqt{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq .sv{width:148px;flex:none;margin-right:10px;justify-content:center}
+html[dir=rtl] .mq .sv{direction:rtl}
+.mq.hold .mqt,.mq:has(:focus-visible) .mqt{animation-play-state:paused}
+@media (hover:hover){.mq:hover .mqt{animation-play-state:paused}}
+@media (max-width:420px){nav .wrap{gap:6px}#lbtn{padding:5px 7px;gap:3px}#lbtn>.i:first-child{display:none}.acct button{padding:4px 8px;font-size:.72rem}.logo{font-size:1rem!important;gap:6px!important}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mqt{animation:none}.mq .sv[aria-hidden]{display:none}.slide{transition:none}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -212,23 +242,29 @@ footer{padding-bottom:100px!important}
 <nav><div class="wrap">
   <button class="burger" id="menu" aria-label="menu"><svg class="i"><use href="#i-menu"/></svg></button>
   <span class="logo"><span class="mk"><svg class="i"><use href="#i-bulb"/></svg></span>idea <span class="grad">go</span></span>
-  <span class="acct"><button id="acct" type="button"></button></span><span class="langbox"><button type="button" id="lbtn" aria-haspopup="true" aria-expanded="false" aria-label="language"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcur">AR</span><svg class="i"><use href="#i-chev"/></svg></button><div class="langs" id="lmenu" hidden><button type="button" data-l="ar"><b>AR</b><span>العربية</span></button><button type="button" data-l="fr"><b>FR</b><span>Français</span></button><button type="button" data-l="en"><b>EN</b><span>English</span></button></div></span>
+  <span class="langbox"><button type="button" id="lbtn" aria-haspopup="true" aria-expanded="false" aria-label="language"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcur">AR</span><svg class="i"><use href="#i-chev"/></svg></button><div class="langs" id="lmenu" hidden><button type="button" data-l="ar"><b>AR</b><span>العربية</span></button><button type="button" data-l="fr"><b>FR</b><span>Français</span></button><button type="button" data-l="en"><b>EN</b><span>English</span></button></div></span><span class="acct"><button id="acct" type="button"></button></span>
 </div></nav>
 <div id="shade"></div>
-<aside id="side"><button class="burger" id="close" aria-label="close"><svg class="i"><use href="#i-x"/></svg></button><a href="#top"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span data-t="home"></span></a><a href="#start"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg><span data-t="idea_nav"></span></a><a href="#invest"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg><span data-t="iTitle"></span></a><a href="#guides"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg><span data-t="guide"></span></a><a href="#tools"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span data-t="tools"></span></a><a href="#stories"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><span data-t="stories"></span></a><a href="#about"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span data-t="about"></span></a><a href="#privacy"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-t="privacy"></span></a><a href="#contact"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span data-t="contact"></span></a></aside>
+<aside id="side"><button class="burger" id="close" aria-label="close"><svg class="i"><use href="#i-x"/></svg></button><a href="#top"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span data-t="home"></span></a><a href="#start"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg><span data-t="idea_nav"></span></a><a href="#services"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span data-t="svTitle"></span></a><a href="#courses"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg><span data-t="crTitle"></span></a><a href="#invest"><svg class="i" aria-hidden="true"><use href="#i-scale"/></svg><span data-t="iTitle"></span></a><a href="#guides"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg><span data-t="guide"></span></a><a href="#tools"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span data-t="tools"></span></a><a href="#stories"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><span data-t="stories"></span></a><a href="#about"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span data-t="about"></span></a><a href="#privacy"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-t="privacy"></span></a><a href="#contact"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span data-t="contact"></span></a></aside>
 
 <span id="top"></span>
 <section id="dash" hidden><div class="wrap"><div class="dbox">
   <p class="dhi"><span data-t="dhi"></span> <b id="dname"></b></p>
   <div class="drow"><div><h2 data-t="dtitle"></h2><p class="dsub" id="dsub"></p></div><div class="dnum" dir="ltr"><b id="dleft">–</b><small id="dmax"></small></div></div>
   <div class="dbar" id="dbar" aria-hidden="true"></div>
-  <div class="dbtns"><a class="btn" href="#start" id="dgo"><svg class="i"><use href="#i-rocket"/></svg><span data-t="dnew"></span></a><button type="button" class="btn dbuy" id="dbuy"><svg class="i"><use href="#i-wallet"/></svg><span data-t="dbuy"></span></button><a class="btn dbuy" href="#invest"><svg class="i"><use href="#i-scale"/></svg><span data-t="iTitle"></span></a></div>
+  <div class="dbtns"><a class="btn" href="#start" id="dgo"><svg class="i"><use href="#i-rocket"/></svg><span data-t="dnew"></span></a><button type="button" class="btn dbuy" id="dbuy"><svg class="i"><use href="#i-wallet"/></svg><span data-t="dbuy"></span></button><a class="btn dbuy" href="#services"><svg class="i"><use href="#i-spark"/></svg><span data-t="svTitle"></span></a><a class="btn dbuy" href="#courses"><svg class="i"><use href="#i-cap"/></svg><span data-t="crTitle"></span></a><a class="btn dbuy" href="#invest"><svg class="i"><use href="#i-scale"/></svg><span data-t="iTitle"></span></a></div>
 </div></div></section>
 <header><div class="wrap hero">
-  <div>
-    <h1><span data-t="h1a"></span><br><span class="grad" data-t="h1b"></span></h1>
-    <p data-t="lead"></p>
-    <div class="cta"><a class="btn" href="#start"><svg class="i"><use href="#i-rocket"/></svg><span data-t="start"></span></a><a class="btn ghost" href="#invest"><svg class="i"><use href="#i-scale"/></svg><span data-t="iTitle"></span></a><a class="btn ghost" href="#guides"><svg class="i"><use href="#i-compass"/></svg><span data-t="guide"></span></a></div>
+  <div id="slider">
+    <div class="slides">
+      <div class="slide on"><h1><span data-t="h1a"></span><br><span class="grad" data-t="h1b"></span></h1><p data-t="lead"></p>
+        <div class="cta"><a class="btn" href="#start"><svg class="i"><use href="#i-rocket"/></svg><span data-t="start"></span></a><a class="btn ghost" href="#guides"><svg class="i"><use href="#i-compass"/></svg><span data-t="guide"></span></a></div></div>
+      <div class="slide"><h2 class="htitle"><span data-t="s2a"></span><br><span class="grad" data-t="s2b"></span></h2><p data-t="s2p"></p>
+        <div class="cta"><a class="btn" href="#invest"><svg class="i"><use href="#i-scale"/></svg><span data-t="iTitle"></span></a></div></div>
+      <div class="slide"><h2 class="htitle"><span data-t="s3a"></span><br><span class="grad" data-t="s3b"></span></h2><p data-t="s3p"></p>
+        <div class="cta"><a class="btn" href="#services"><svg class="i"><use href="#i-spark"/></svg><span data-t="svTitle"></span></a><a class="btn ghost" href="#courses"><svg class="i"><use href="#i-cap"/></svg><span data-t="crTitle"></span></a></div></div>
+    </div>
+    <div class="sdots" id="sdots"><button type="button" aria-label="1" class="on"></button><button type="button" aria-label="2"></button><button type="button" aria-label="3"></button></div>
   </div>
   <div class="stage" aria-hidden="true"><div class="scene">
     <div class="p3 p-main">Market Analysis<div class="bars"><i></i><i style="animation-delay:-.8s;height:75%"></i><i style="animation-delay:-1.6s"></i><i style="animation-delay:-.4s;height:60%"></i><i style="animation-delay:-1.2s"></i></div></div>
@@ -258,6 +294,24 @@ footer{padding-bottom:100px!important}
   <p style="text-align:center;margin-top:12px"><button type="button" class="btn" id="pdf" hidden><svg class="i"><use href="#i-down"/></svg><span data-t="pdf"></span></button></p>
 </div></section>
 
+<section id="services"><div class="wrap">
+  <h2 data-t="svTitle"></h2><p class="note" data-t="svLead"></p>
+  <div class="mq" id="svList"></div>
+  <form class="card" id="svForm" hidden>
+    <label for="svPick" data-t="svPick"></label><select id="svPick" required></select>
+    <label for="svProj" data-t="iName"></label><input id="svProj" required maxlength="80">
+    <label for="svMail" data-t="iMail"></label><input id="svMail" type="email" dir="ltr" required maxlength="120">
+    <label for="svPhone" data-t="iPhone"></label><input id="svPhone" type="tel" dir="ltr" required maxlength="20" pattern="[0-9+ ]{9,20}">
+    <label for="svDesc" data-t="svDesc"></label><textarea id="svDesc" rows="4" required minlength="10" maxlength="2000"></textarea>
+    <button class="btn" id="svSend" style="width:100%;margin-top:10px"><svg class="i"><use href="#i-send"/></svg><span data-t="send"></span></button>
+    <p class="err" id="svErr" aria-live="polite"></p>
+  </form>
+</div></section>
+<section id="courses"><div class="wrap">
+  <h2 data-t="crTitle"></h2><p class="note" data-t="crLead"></p>
+  <div class="tabs" id="crFilter"></div>
+  <div class="grid" id="crList"></div>
+</div></section>
 <section id="invest"><div class="wrap">
   <h2 data-t="iTitle"></h2><p class="note" data-t="iLead"></p>
   <p style="text-align:center;margin:14px 0"><button type="button" class="btn" id="iOpen"><svg class="i"><use href="#i-rocket"/></svg><span data-t="iAdd"></span></button></p>
@@ -751,43 +805,4 @@ if(fb){
 /* ---------- استثمر في مشاريع ---------- */
 Object.assign(UI.ar, {iTitle:"استثمر في مشاريع",iLead:"مشاريع حاصلة على وسم «مشروع مبتكر» أو «مؤسسة ناشئة» تبحث عن مستثمر أو شريك أو مرافقة.",iAdd:"اعرض مشروعك",iCond:"الشرط: أن يكون مشروعك حاصلاً على أحد الوسمين مع إرفاق الوثيقة. ندرس الملف، وعند الموافقة يُنشر.",iOwner:"الاسم واللقب",iMail:"البريد الإلكتروني",iPhone:"رقم الهاتف",iName:"اسم المشروع",iLabel:"نوع الوسم",iPick:"اختر...",iStartup:"مؤسسة ناشئة (Label Startup)",iInnov:"مشروع مبتكر",iNo:"رقم الوسم",iProof:"وثيقة الوسم (صورة، أو PDF أقل من 500KB)",iGoals:"ماذا تبحث عنه؟",g_shares:"بيع أسهم",g_sale:"بيع المشروع",g_partner:"شريك",g_investor:"مستثمر",g_consulting:"استشارة ومرافقة",iWilaya:"الولاية",iDesc:"وصف المشروع (30 حرفاً على الأقل)",iAsk:"تفاصيل الطلب (المبلغ، النسبة، السعر...) اختياري",iOk:"أؤكد صحة المعلومات وأوافق على نشر معلومات المشروع. بيانات الاتصال والوثيقة لا تُنشر.",iSend:"إرسال الملف للدراسة",iDone:"وصل ملفك، وهو قيد الدراسة.",iGoalErr:"اختر هدفاً واحداً على الأقل",iBig:"الملف كبير أو صيغته غير مقبولة",iMine:"ملفاتي",st_pending:"قيد الدراسة",st_approved:"منشور",st_rejected:"مرفوض",iAll:"الكل",iEmpty:"لا توجد مشاريع منشورة بعد",iWant:"أنا مهتم",iMsg:"رسالتك لصاحب المشروع (نوصلها له عبر الإدارة)",iSent:"وصل طلبك، ستتواصل معك الإدارة.",iNote:"المنصة للتعارف فقط: لا تبيع أسهماً ولا تستلم أموالاً ولا تضمن أي مشروع. جمع الأموال من الجمهور يمر عبر الجهات المعتمدة من COSOB."});
 Object.assign(UI.fr, {iTitle:"Investir dans des projets",iLead:"Projets labellisés « projet innovant » ou « startup » à la recherche d’un investisseur, d’un associé ou d’un accompagnement.",iAdd:"Proposer mon projet",iCond:"Condition : détenir l’un des deux labels et joindre le justificatif. Le dossier est étudié puis publié s’il est accepté.",iOwner:"Nom et prénom",iMail:"E-mail",iPhone:"Téléphone",iName:"Nom du projet",iLabel:"Type de label",iPick:"Choisir...",iStartup:"Startup (Label Startup)",iInnov:"Projet innovant",iNo:"Numéro du label",iProof:"Justificatif du label (image, ou PDF de moins de 500 Ko)",iGoals:"Que recherchez-vous ?",g_shares:"Vente de parts",g_sale:"Vente du projet",g_partner:"Associé",g_investor:"Investisseur",g_consulting:"Conseil et accompagnement",iWilaya:"Wilaya",iDesc:"Description du projet (30 caractères minimum)",iAsk:"Détails (montant, pourcentage, prix...) facultatif",iOk:"Je certifie les informations et j’accepte la publication du projet. Mes coordonnées et le justificatif ne sont pas publiés.",iSend:"Envoyer le dossier",iDone:"Dossier reçu, en cours d’étude.",iGoalErr:"Choisissez au moins un objectif",iBig:"Fichier trop lourd ou format non accepté",iMine:"Mes dossiers",st_pending:"En étude",st_approved:"Publié",st_rejected:"Refusé",iAll:"Tous",iEmpty:"Aucun projet publié pour le moment",iWant:"Je suis intéressé",iMsg:"Votre message au porteur (transmis par l’administration)",iSent:"Demande reçue, l’administration vous contactera.",iNote:"Plateforme de mise en relation uniquement : ni vente de parts, ni encaissement, ni garantie. La levée de fonds auprès du public passe par les acteurs agréés par la COSOB."});
-Object.assign(UI.en, {iTitle:"Invest in projects",iLead:"Projects holding an “innovative project” or “startup” label, looking for an investor, partner or support.",iAdd:"List my project",iCond:"Requirement: you hold one of the two labels and attach proof. We review the file and publish it if approved.",iOwner:"Full name",iMail:"Email",iPhone:"Phone",iName:"Project name",iLabel:"Label type",iPick:"Choose...",iStartup:"Startup (Startup Label)",iInnov:"Innovative project",iNo:"Label number",iProof:"Label proof (image, or PDF under 500KB)",iGoals:"What are you looking for?",g_shares:"Sell shares",g_sale:"Sell the project",g_partner:"Partner",g_investor:"Investor",g_consulting:"Consulting and support",iWilaya:"Wilaya",iDesc:"Project description (30 characters minimum)",iAsk:"Details (amount, percentage, price...) optional",iOk:"I confirm the information and agree to publish the project. My contact details and proof are not published.",iSend:"Send for review",iDone:"Your file was received and is under review.",iGoalErr:"Choose at least one goal",iBig:"File too large or format not accepted",iMine:"My files",st_pending:"Under review",st_approved:"Published",st_rejected:"Rejected",iAll:"All",iEmpty:"No published projects yet",iWant:"I am interested",iMsg:"Your message to the owner (forwarded by the admin)",iSent:"Request received, the admin will contact you.",iNote:"Introductions only: no share sales, no payments, no guarantee. Raising money from the public goes through COSOB-approved operators."});
-const extra = {
- ar:{iOwner:"الاسم الكامل",iAddr:"العنوان",iGoals:"ماذا تبحث عنه؟ (يمكن اختيار أكثر من واحد)",iCerts:"الشهادات المتحصل عليها (يمكن اختيار أكثر من واحدة)",c_startup:"Label مؤسسة ناشئة",c_innovative:"Label مشروع مبتكر",c_patent:"براءة اختراع",c_brand:"علامة مسجلة",c_incubator:"شهادة حاضنة أعمال",c_other:"شهادة أخرى",
-  iCond:"الشرط: الحصول على Label مؤسسة ناشئة أو Label مشروع مبتكر. ندرس الملف، وعند الموافقة ننشر ملخصاً عنه.",iProof:"شهادة الإثبات (صورة، أو PDF أقل من 1.5MB). لعدة شهادات اجمعها في PDF واحد",iDeck:"عرض المشروع Présentation (PDF أو PowerPoint أقل من 4MB)",iDesc:"نبذة عن المشروع (هذه وحدها تُنشر للناس)",iNeeds:"اشرح بالتفصيل احتياجك وشروطك (سرّي)",iCertErr:"لازم Label مؤسسة ناشئة أو Label مشروع مبتكر",iUp:"جارٍ رفع الملفات",
-  iPrivT:"التزامنا بخصوصيتك",iPriv:"معلوماتك وأفكارك أمانة عندنا. لا نبيعها ولا نشاركها مع أي جهة دون موافقتك. ننشر فقط اسم المشروع ومجاله ونبذته وشعاره وشهاداته وما تبحث عنه. أما بياناتك الشخصية ووثائقك وعرض مشروعك وشروطك فتبقى سرية، ولا يطّلع عليها مستثمر أو شريك إلا بعد موافقتك. هدفنا أن نوصلك بمستثمر أو شريك موثوق يساعدك على تطوير مشروعك.",
-  iOk:"أوافق على سياسة الخصوصية، وأؤكد صحة المعلومات، وأوافق على نشر الملخص."},
- fr:{iOwner:"Nom complet",iAddr:"Adresse",iGoals:"Que recherchez-vous ? (plusieurs choix possibles)",iCerts:"Certificats obtenus (plusieurs choix possibles)",c_startup:"Label Startup",c_innovative:"Label Projet innovant",c_patent:"Brevet",c_brand:"Marque déposée",c_incubator:"Attestation d’incubateur",c_other:"Autre certificat",
-  iCond:"Condition : avoir le Label Startup ou Projet innovant. Après étude et accord, un résumé est publié.",iProof:"Justificatif (image, ou PDF de moins de 1,5 Mo). Plusieurs certificats : un seul PDF",iDeck:"Présentation du projet (PDF ou PowerPoint de moins de 4 Mo)",iDesc:"Résumé du projet (seul texte publié)",iNeeds:"Détaillez votre besoin et vos conditions (confidentiel)",iCertErr:"Le Label Startup ou Projet innovant est obligatoire",iUp:"Envoi des fichiers",
-  iPrivT:"Notre engagement de confidentialité",iPriv:"Vos informations et vos idées nous sont confiées. Nous ne les vendons pas et ne les partageons avec personne sans votre accord. Seuls le nom, le secteur, le résumé, le logo, les certificats et l’objectif du projet sont publiés. Vos coordonnées, documents, présentation et conditions restent confidentiels ; un investisseur ou un associé n’y accède qu’avec votre accord. Notre but : vous mettre en relation avec un partenaire fiable pour développer votre projet.",
-  iOk:"J’accepte la politique de confidentialité, je certifie les informations et j’accepte la publication du résumé."},
- en:{iOwner:"Full name",iAddr:"Address",iGoals:"What are you looking for? (choose one or more)",iCerts:"Certificates you hold (choose one or more)",c_startup:"Startup Label",c_innovative:"Innovative Project Label",c_patent:"Patent",c_brand:"Registered trademark",c_incubator:"Incubator certificate",c_other:"Other certificate",
-  iCond:"Requirement: a Startup or Innovative Project Label. After review and approval, a summary is published.",iProof:"Proof (image, or PDF under 1.5MB). Several certificates: one PDF",iDeck:"Project presentation (PDF or PowerPoint under 4MB)",iDesc:"Project summary (the only text published)",iNeeds:"Describe your needs and conditions in detail (confidential)",iCertErr:"A Startup or Innovative Project Label is required",iUp:"Uploading files",
-  iPrivT:"Our privacy commitment",iPriv:"Your information and ideas are entrusted to us. We do not sell them or share them with anyone without your consent. Only the project name, sector, summary, logo, certificates and goals are published. Your contact details, documents, presentation and conditions stay confidential; an investor or partner sees them only with your consent. Our aim is to connect you with a trusted partner to grow your project.",
-  iOk:"I accept the privacy policy, confirm the information and agree to publish the summary."}};
-for(const l in extra){ Object.assign(UI[l], extra[l]); PAGES[l].privacy.push(extra[l].iPriv); }
-
-const GOALS = ["shares","sale","partner","investor","consulting"];
-const imgOK = s => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s || "");
-let listings = [], mine = [], goalFilter = "";
-const asURL = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(f); });
-/* تصغير الصورة حتى تدخل في وثيقة Firestore */
-async function shrink(file, side, max){
-  const img = new Image(); img.src = await asURL(file); await img.decode();
-  for(let w = side; w > 100; w *= .8){
-    const k = Math.min(1, w / Math.max(img.width, img.height)), c = document.createElement("canvas");
-    c.width = img.width * k; c.height = img.height * k;
-    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
-    const out = c.toDataURL("image/jpeg", .75); if(out.length <= max) return out;
-  }
-  throw new Error(t("iBig"));
-}
-const EXT = f => (f.name.split(".").pop() || "").toLowerCase();
-const PART = 700000;
-/* الملفات تُقسم إلى أجزاء لأن وثيقة Firestore حدها 1MB */
-const parts = url => { const b = url.slice(url.indexOf(",") + 1), out = []; for(let i = 0; i < b.length; i += PART) out.push(b.slice(i, i + PART)); return out; };
-async function deckData(f){
-  if(!["pdf","ppt","pptx"].includes(EXT(f)) || f.size > 4*1048576) throw new Error(t("iBig"));
-  return {name:f.name.slice(-80), parts:parts(await asURL(f))};
-}
-async function proofDa
+Object.assign(UI.en, {iTitle:"Invest in projects",iLead:"Projects holding an “innovative project” or “startup” label, looking for an investor, partner or support.",iAdd:"List my project",iCond:"Requirement: you hold one of the two labels and attach proof. We review the file and publish it if approved.",iOwner:"Full name",iMail:"Email",iPhone:"Phone",iName:"Project name",iLabel:"Label type",iPick:"Choose...",iStartup:"Startup (Startup Label)",iInnov:"Innovative project",iNo:"Label number",iProof:"Label proof (image, or PDF under 500KB)",iGoals:"What are you looking for?",g_shares:"Sell shares",g_sale:"Sell the project",g_partner:"Partner",g_investor:"Investor",g_consulting:"Consulting and support",iWilaya:"Wilaya",iDesc:"Project description (30 characters minimum)",iAsk:"Details (amount, percentage, price...) optional",iOk:"I confirm the information and agree to publish the project. My contact details and proof are not published.",iSend:"Send for review",iDone:"Your file was received and is under review.",iGoalErr:"Choose at least one goal",iBig:"File too large or format not accepted",iMine:"My files",st_pending:"Under review",st_approved:"Published",st_rejected:"Rejected",iAll:"All",iEmpty:"No published projects yet",iWant:"I am interested",iMsg:"Your message to the owner (forwarded by the admin)",iSent:"Request received, the admin will contact you.",iNote:"Introductions only: no share sales, no payments, no guarantee. Raising money from the public goes through COSOB-approved 
