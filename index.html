@@ -144,6 +144,35 @@ details h4{margin:12px 0 2px;color:var(--ink)}
 .typing i{width:8px;height:8px;border-radius:50%;background:var(--p);animation:dot 1.2s infinite ease-in-out}
 .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
 @keyframes dot{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-6px);opacity:1}}
+
+.langbox{position:relative;direction:ltr}
+#lbtn{display:flex;align-items:center;gap:5px;background:#ffffff14;color:#fff;border:1px solid #ffffff38;border-radius:12px;padding:5px 9px;font-weight:800;font-size:.8rem}
+#lbtn .i{width:15px;height:15px}
+#lbtn[aria-expanded=true] .i:last-child{transform:rotate(180deg)}
+.langs{position:absolute;top:calc(100% + 8px);right:0;z-index:60;flex-direction:column;gap:2px;min-width:160px;padding:6px;background:#fff;border-radius:14px;box-shadow:0 18px 40px -12px #0a103066}
+.langs:not([hidden]){display:flex;animation:up .2s both}
+.langs[hidden]{display:none}
+.langs button{display:flex;align-items:center;gap:10px;background:transparent;color:var(--ink);border:0;border-radius:10px;padding:10px;font-size:.9rem;text-align:left}
+.langs button b{font-size:.72rem;background:var(--bg);border-radius:6px;padding:2px 6px;color:var(--p)}
+.langs button.on{background:#2450ff14;color:var(--p)}
+html[dir=rtl] .langbox .langs{left:0;right:auto}
+html[dir=ltr] .langbox .langs{right:0;left:auto}
+body.logged header,body.logged .steps{display:none}
+#dash{padding:18px 0 0}
+.dbox{background:linear-gradient(140deg,var(--ink),#1a2a78);color:#fff;border-radius:22px;padding:20px;box-shadow:0 22px 40px -22px #0a1030}
+.dhi{color:#c3caea;margin:0 0 8px;overflow-wrap:anywhere}
+.drow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.drow h2{margin:0;font-size:1.2rem;color:#fff;text-align:start}
+.dsub{margin:4px 0 0;color:#c3caea;font-size:.85rem}
+.dnum{white-space:nowrap}.dnum b{font-size:3rem;line-height:1;color:#2fe0cc}.dnum small{color:#c3caea;font-weight:800}
+.dbar{display:flex;gap:6px;margin:14px 0}
+.dbar i{flex:1;height:9px;border-radius:9px;background:#ffffff26}
+.dbar i.on{background:linear-gradient(90deg,var(--p),var(--p2))}
+.dbtns{display:flex;flex-wrap:wrap;gap:10px}.dbtns .btn{flex:1;min-width:140px;padding:11px}
+.dbtns [hidden]{display:none}
+.dbuy{background:#ffffff1c;box-shadow:none;border:1px solid #ffffff45}
+.dbox.empty .dnum b{color:#ffb454}.dbox.empty .dbuy{background:linear-gradient(120deg,#ff8a3d,#ffb454);color:#201000;border:0}
+.gfix{display:block;margin-top:8px}.gfix a{display:inline-block;margin-top:6px;font-weight:800}.gfix small{display:block;opacity:.6;direction:ltr;margin-top:6px}
 </style>
 </head>
 <body>
@@ -153,12 +182,19 @@ details h4{margin:12px 0 2px;color:var(--ink)}
 <nav><div class="wrap">
   <button class="burger" id="menu" aria-label="menu"><svg class="i"><use href="#i-menu"/></svg></button>
   <span class="logo"><span class="mk"><svg class="i"><use href="#i-bulb"/></svg></span>idea <span class="grad">go</span></span>
-  <span class="acct"><button id="acct" type="button"></button></span><span class="langs"><button data-l="ar">AR</button><button data-l="fr">FR</button><button data-l="en">EN</button></span>
+  <span class="acct"><button id="acct" type="button"></button></span><span class="langbox"><button type="button" id="lbtn" aria-haspopup="true" aria-expanded="false" aria-label="language"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="lcur">AR</span><svg class="i"><use href="#i-chev"/></svg></button><div class="langs" id="lmenu" hidden><button type="button" data-l="ar"><b>AR</b><span>العربية</span></button><button type="button" data-l="fr"><b>FR</b><span>Français</span></button><button type="button" data-l="en"><b>EN</b><span>English</span></button></div></span>
 </div></nav>
 <div id="shade"></div>
 <aside id="side"><button class="burger" id="close" aria-label="close"><svg class="i"><use href="#i-x"/></svg></button><a href="#top"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span data-t="home"></span></a><a href="#start"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg><span data-t="idea_nav"></span></a><a href="#guides"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg><span data-t="guide"></span></a><a href="#tools"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span data-t="tools"></span></a><a href="#stories"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg><span data-t="stories"></span></a><a href="#about"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span data-t="about"></span></a><a href="#privacy"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-t="privacy"></span></a><a href="#contact"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span data-t="contact"></span></a></aside>
 
-<header id="top"><div class="wrap hero">
+<span id="top"></span>
+<section id="dash" hidden><div class="wrap"><div class="dbox">
+  <p class="dhi"><span data-t="dhi"></span> <b id="dname"></b></p>
+  <div class="drow"><div><h2 data-t="dtitle"></h2><p class="dsub" id="dsub"></p></div><div class="dnum" dir="ltr"><b id="dleft">–</b><small id="dmax"></small></div></div>
+  <div class="dbar" id="dbar" aria-hidden="true"></div>
+  <div class="dbtns"><a class="btn" href="#start" id="dgo"><svg class="i"><use href="#i-rocket"/></svg><span data-t="dnew"></span></a><button type="button" class="btn dbuy" id="dbuy"><svg class="i"><use href="#i-wallet"/></svg><span data-t="dbuy"></span></button></div>
+</div></div></section>
+<header><div class="wrap hero">
   <div>
     <h1><span data-t="h1a"></span><br><span class="grad" data-t="h1b"></span></h1>
     <p data-t="lead"></p>
@@ -260,6 +296,8 @@ details h4{margin:12px 0 2px;color:var(--ink)}
 <script>
 "use strict";
 const WORKER_URL = "";
+// مؤقت: المفتاح ظاهر لكل زائر. عند ربط الـWorker ضع رابطه أعلاه واحذف المفتاح
+const DIRECT_KEY = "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";
 const TURNSTILE_SITE_KEY = "";
 const firebaseConfig = {apiKey:"AIzaSyAEeQam06ADhrSLTelCDEkHt8ycs3IUsAk",authDomain:"ideago-c6d61.firebaseapp.com",projectId:"ideago-c6d61",storageBucket:"ideago-c6d61.firebasestorage.app",messagingSenderId:"95194288729",appId:"1:95194288729:web:d0c6c82fa38ba266add748",measurementId:"G-1GE05M3XDD"};
 let LIMIT = 5;
@@ -279,7 +317,7 @@ const t = k => UI[lang][k];
 
 /* ---------- AI ---------- */
 async function ai(messages, type = "study"){
-  if(!WORKER_URL) throw new Error(t("unavailable") + " (no-worker)");
+  if(!WORKER_URL) return direct(messages, type);
   const headers = {"Content-Type":"application/json"};
   if(type === "study") headers.Authorization = "Bearer " + await fb.auth.currentUser.getIdToken();
   let timer; const late = new Promise((_, no) => timer = setTimeout(() => no(new Error("Timeout")), 120000));
@@ -290,6 +328,28 @@ async function ai(messages, type = "study"){
     if(!r.ok || !d.text){ console.error(r.status, d.error); throw new Error(`${t("unavailable")} (${r.status} ${d.error || ""})`); }
     return d.text;
   } finally { clearTimeout(timer) }
+}
+async function direct(messages, type){
+  const chat = type === "chat";
+  if(siteCfg.maintenance || (chat && siteCfg.chatOn === false)) throw new Error(t("unavailable"));
+  const system = "You are a startup advisor in Algeria" + (chat ? "; only discuss projects, startups and related procedures" : "") +
+    ". Do not invent figures, laws or companies; say when unsure. Always answer in " + ({ar:"Modern Standard Arabic",fr:"French",en:"English"}[lang]) + ".";
+  let timer; const late = new Promise((_, no) => timer = setTimeout(() => no(new Error("Timeout")), 120000));
+  try{
+    const r = await Promise.race([late, fetch("https://openrouter.ai/api/v1/chat/completions", {method:"POST",
+      headers:{Authorization:"Bearer " + DIRECT_KEY, "Content-Type":"application/json"},
+      body: JSON.stringify({model:"openrouter/free", max_tokens: chat ? 900 : 3000, messages:[{role:"system",content:system}, ...messages]})})]);
+    const d = await Promise.race([late, r.json().catch(() => ({}))]);
+    const text = d.choices?.[0]?.message?.content;
+    if(!text){ console.error(r.status, d.error); throw new Error(`${t("unavailable")} (${r.status} ${d.error?.message || ""})`); }
+    if(!chat) await charge();
+    return text;
+  } finally { clearTimeout(timer) }
+}
+/* خصم محاولة بعد نجاح التوليد */
+async function charge(){
+  try{ await fb.db.collection("users").doc(fb.auth.currentUser.uid).update({uses: firebase.firestore.FieldValue.increment(1)}) }
+  catch(e){ console.error(e); if(left() <= 0) openPay(); throw new Error(`${t("unavailable")} (${e.code || e.message})`) }
 }
 function json(s){ try{ return JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}")+1)) }catch{ throw new Error("Invalid response, retry") } }
 const cards = o => '<div class="grid">' + [].concat(o.cards || []).map(c => `<div class="card"><h3>${esc(c.title)}</h3><ul>${[].concat(c.items || []).map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("") + "</div>";
@@ -343,7 +403,20 @@ const left = () => me?.plan === "pro" ? Infinity : Math.max(0, LIMIT - (me?.uses
 function drawAccount(){
   const u = fb?.auth.currentUser;
   $("acct").textContent = u ? t("logout") : t("login");
+  drawDash(u);
   $("quota").textContent = !u ? t("locked") : !me ? "" : me.plan === "pro" ? "PRO" : `${t("left")}: ${left()} / ${LIMIT}`;
+}
+function drawDash(u){
+  document.body.classList.toggle("logged", !!u); $("dash").hidden = !u;
+  if(!u) return;
+  const pro = me?.plan === "pro", n = me ? left() : null, empty = !!me && n === 0;
+  $("dname").textContent = me?.name || u.displayName || u.email || "";
+  $("dleft").textContent = !me ? "–" : pro ? "∞" : n;
+  $("dmax").textContent = me && !pro ? " / " + LIMIT : "";
+  $("dsub").textContent = pro ? "PRO" : empty ? t("dempty") : t("dhint");
+  $("dbar").innerHTML = me && !pro && LIMIT <= 20 ? Array.from({length:LIMIT}, (_,i) => `<i class="${i < n ? "on" : ""}"></i>`).join("") : "";
+  $("dbuy").hidden = pro; $("dgo").hidden = empty;
+  document.querySelector(".dbox").classList.toggle("empty", empty);
 }
 const shutOv = () => { $("authOv").hidden = $("payOv").hidden = true };
 function openAuth(next){ after = next || null; setMode(false); $("authOv").hidden = false; }
@@ -373,7 +446,18 @@ if(fb) fb.auth.onAuthStateChanged(async u => {
 });
 const ERR = {"auth/operation-not-allowed":"eOff","auth/unauthorized-domain":"eDomain","auth/operation-not-supported-in-this-environment":"eEnv","auth/popup-blocked":"ePopup","auth/popup-closed-by-user":"eClosed","auth/network-request-failed":"eNet","auth/email-already-in-use":"eUsed","auth/invalid-credential":"eBad","auth/wrong-password":"eBad","auth/user-not-found":"eBad","auth/weak-password":"eWeak","auth/invalid-email":"eMail","auth/too-many-requests":"eMany"};
 const authErr = e => { console.error(e); $("aerr").textContent = t(ERR[e.code] || "unavailable") + (ERR[e.code] ? "" : ` (${e.code || e.message})`) };
-$("gbtn").onclick = () => fb ? fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(authErr) : authErr({code:"firebase"});
+const storageOK = () => { try{ localStorage.setItem("ig_t","1"); localStorage.removeItem("ig_t"); return true }catch{ return false } };
+const inApp = () => /; wv\)|FBAN|FBAV|Instagram|Line\//.test(navigator.userAgent);
+function googleHelp(code){
+  const ua = navigator.userAgent, chrome = /Android/.test(ua) ? `<a href="intent://${esc(location.host + location.pathname)}#Intent;scheme=https;package=com.android.chrome;end">${esc(t("openChrome"))}</a>` : "";
+  $("aerr").innerHTML = `<span class="gfix">${esc(t("eEnv"))}<br>${chrome}<small>${esc(code)} | ${esc(location.protocol)} | storage:${storageOK() ? "ok" : "blocked"} | webview:${inApp() ? "yes" : "no"} | ${esc((ua.match(/(Chrome|Firefox|SamsungBrowser)\/\d+/g) || []).join(" "))}</small></span>`;
+}
+$("gbtn").onclick = () => {
+  if(!fb) return authErr({code:"firebase"});
+  if(inApp()) return googleHelp("in-app-browser");
+  fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
+    .catch(e => e.code === "auth/operation-not-supported-in-this-environment" ? googleHelp(e.code) : authErr(e));
+};
 let isSignup = false, newName = "", widget = null;
 function setMode(v){
   isSignup = v; $("aerr").textContent = "";
@@ -485,7 +569,7 @@ function setLang(l){
   document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
   all("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
   all("[data-p]").forEach(e => e.placeholder = t(e.dataset.p));
-  all(".langs button").forEach(b => b.classList.toggle("on", b.dataset.l === l));
+  all(".langs button").forEach(b => b.classList.toggle("on", b.dataset.l === l)); $("lcur").textContent = l.toUpperCase();
   $("tabs").innerHTML = KEYS.map((k,i) => `<button type="button" data-k="${k}">${icon(ICONS[i])}${t("tasks")[i]}</button>`).join("");
   all("#tabs button").forEach(b => b.onclick = () => run(b.dataset.k));
   $("slist").innerHTML = STORIES.map(([i,n,d]) => `<div class="card"><span class="ib">${icon(i)}</span><h3>${n}</h3><p>${d[l]}</p></div>`).join("");
@@ -561,6 +645,16 @@ $("cform").onsubmit = async e => {
   }catch(err){ console.error(err); alert(`${t("unavailable")} (${err.code || err.message})`); }
   btn.disabled = false;
 };
+
+/* ---------- قائمة اللغة ولوحة المستخدم ---------- */
+Object.assign(UI.ar, {dhi:"مرحباً",dtitle:"محاولاتي",dhint:"تنقص محاولة مع كل دراسة ناجحة",dempty:"انتهى رصيدك، اشترِ رصيداً للمتابعة",dnew:"طوّر فكرة",dbuy:"شراء رصيد",openChrome:"فتح الموقع في Google Chrome",eEnv:"هذا المتصفح لا يسمح بدخول Google. افتح الموقع في Google Chrome، أو سجّل بالبريد الإلكتروني."});
+Object.assign(UI.fr, {dhi:"Bonjour",dtitle:"Mes essais",dhint:"Un essai est déduit à chaque étude réussie",dempty:"Crédit épuisé, achetez du crédit pour continuer",dnew:"Développer une idée",dbuy:"Acheter du crédit",openChrome:"Ouvrir dans Google Chrome",eEnv:"Ce navigateur ne permet pas la connexion Google. Ouvrez le site dans Google Chrome, ou utilisez l’e-mail."});
+Object.assign(UI.en, {dhi:"Hello",dtitle:"My attempts",dhint:"One attempt is used per successful study",dempty:"No credit left, buy credit to continue",dnew:"Develop an idea",dbuy:"Buy credit",openChrome:"Open in Google Chrome",eEnv:"This browser does not allow Google sign-in. Open the site in Google Chrome, or use email."});
+const openLang = v => { $("lmenu").hidden = !v; $("lbtn").setAttribute("aria-expanded", v) };
+$("lbtn").onclick = () => openLang($("lmenu").hidden);
+document.addEventListener("click", e => { if(!e.target.closest(".langbox") || e.target.closest("[data-l]")) openLang(false) });
+addEventListener("keydown", e => { if(e.key === "Escape") openLang(false) });
+$("dbuy").onclick = openPay;
 setLang(lang);
 if(fb){
   fb.db.collection("config").doc("site").get().then(s => {
